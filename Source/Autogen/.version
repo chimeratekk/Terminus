@@ -1,5 +1,5 @@
 VersionFile		= "Version.h"
-SourceFolders	= "..\..\_Ctrls;..\..\_Kernel;..\..\_Modules;..\..\..\_UI;..\..\_Windows;..\..\Source;"
+SourceFolders	= "../../Rival/_Kernel;../../Rival/_Modules;../../Rival/_UI;../../Rival/_Windows;../../Rival/_Ctrls;../Source"
 SourceExts		= "c;cpp;h;hpp"
 IgnoreFolders	= "Autogen;Linux;#Tools;"
 IgnoreFiles		= "version.c;version.h;tokens.c;tokens.h"

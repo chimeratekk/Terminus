@@ -36,6 +36,14 @@
 //
 BOOL DEVICE_Install(void)
 {
+	uint8_t u8Ret;
+
+	UNUSED(u8Ret);
+
+	#ifdef USE_GPS
+	u8Ret = MOD_Instance("GPS", 0, 0, GPSInit);
+	#endif
+
 	return TRUE;
 }
 // DEVICE_Install()

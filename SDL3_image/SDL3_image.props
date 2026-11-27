@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  SDL3_image property sheet (import after SDL3.props). Gives:
+    - SDL3_image include path      (#include <SDL3_image/SDL_image.h>)
+    - SDL3_image.lib linked for the matching platform
+    - SDL3_image.dll copied next to the built .exe after each build
+-->
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup Label="UserMacros">
+    <SDL3_imageDir>$(MSBuildThisFileDirectory)</SDL3_imageDir>
+    <SDL3_imageArch Condition="'$(Platform)'=='Win32'">x86</SDL3_imageArch>
+    <SDL3_imageArch Condition="'$(Platform)'=='x64'">x64</SDL3_imageArch>
+    <SDL3_imageArch Condition="'$(Platform)'=='ARM64'">arm64</SDL3_imageArch>
+    <SDL3_imageLibDir>$(SDL3_imageDir)lib\$(SDL3_imageArch)\</SDL3_imageLibDir>
+  </PropertyGroup>
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <AdditionalIncludeDirectories>$(SDL3_imageDir)include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ClCompile>
+    <Link>
+      <AdditionalLibraryDirectories>$(SDL3_imageLibDir);%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalDependencies>SDL3_image.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+  </ItemDefinitionGroup>
+  <Target Name="CopySDL3_imageRuntime" AfterTargets="Build" Condition="'$(SDL3_imageArch)'!=''">
+    <Copy SourceFiles="$(SDL3_imageLibDir)SDL3_image.dll" DestinationFolder="$(OutDir)" SkipUnchangedFiles="true" />
+  </Target>
+</Project>

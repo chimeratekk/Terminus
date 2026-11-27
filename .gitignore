@@ -9,8 +9,6 @@
 *.user
 *.userosscache
 *.sln.docstates
-*.exe
-*.dll
 
 # User-specific files (MonoDevelop/Xamarin Studio)
 *.userprefs
@@ -34,7 +32,6 @@ bld/
 [Oo]ut/
 [Ll]og/
 [Ll]ogs/
-_[Bb]in/
 
 # Visual Studio 2015/2017 cache/options directory
 .vs/
@@ -100,7 +97,6 @@ StyleCopReport.xml
 *.pidb
 *.svclog
 *.scc
-*.zip
 
 # Chutzpah Test files
 _Chutzpah*
@@ -365,3 +361,16 @@ MigrationBackup/
 
 # Fody - auto-generated XML schema
 FodyWeavers.xsd
+# Vendored SDL3 prebuilt libs (the x64/x86/arm64 rules above would otherwise hide them; .pdb stays ignored)
+!SDL3/lib/**
+SDL3/lib/**/*.pdb
+
+!SDL3_ttf/lib/**
+!SDL3_image/lib/**
+
+# Terminus build output and runtime files (SDL3 DLLs in _Bin stay tracked)
+_Bin/*.exe
+_Bin/*.ilk
+~Output/
+~*.nv
+*.nv

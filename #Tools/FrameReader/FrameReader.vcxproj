@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="..\..\RCAM-1-Legacy\#Src\Kernel\Base.h" />
+    <ClInclude Include="..\..\RCAM-1-Legacy\#Src\Kernel\BaseTypes.h" />
+    <ClInclude Include="..\..\RCAM-1-Legacy\#Src\Kernel\CRC.h" />
+    <ClInclude Include="..\..\RCAM-1-Legacy\#Src\Kernel\DataItem.h" />
+    <ClInclude Include="..\..\RCAM-1-Legacy\#Src\Kernel\FooterRead.h" />
+    <ClInclude Include="..\..\RCAM-1-Legacy\#Src\Kernel\Geo.h" />
+    <ClInclude Include="..\..\RCAM-1-Legacy\#Src\Kernel\Operator.h" />
+    <ClInclude Include="..\..\RCAM-1-Legacy\#Src\Kernel\SPrintf.h" />
+    <ClInclude Include="..\..\RCAM-1-Legacy\#Src\Kernel\StringList.h" />
+    <ClInclude Include="..\..\RCAM-1-Legacy\#Src\Kernel\Strings.h" />
+    <ClInclude Include="..\..\RCAM-1-Legacy\#Src\Kernel\Utils.h" />
+    <ClInclude Include="..\..\RCAM-1-Legacy\#Src\Modules\M_GPS.h" />
+    <ClInclude Include="..\..\RCAM-1-Legacy\#Src\Modules\M_SENSOR.h" />
+    <ClInclude Include="..\..\RCAM-1-Legacy\#Src\Windows\C++\UtilTChar.h" />
+    <ClInclude Include="..\..\RCAM-1-Legacy\#Src\Windows\C\File.h" />
+    <ClInclude Include="..\..\RCAM-1-Legacy\#Src\Windows\C\Mutex.h" />
+    <ClInclude Include="..\..\RCAM-1-Legacy\#Src\Windows\C\Thread.h" />
+    <ClInclude Include="Board.h" />
+    <ClInclude Include="ItemGroup.h" />
+    <ClInclude Include="stdafx.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="..\..\RCAM-1-Legacy\#Src\Kernel\CRC.c" />
+    <ClCompile Include="..\..\RCAM-1-Legacy\#Src\Kernel\DataItem.c" />
+    <ClCompile Include="..\..\RCAM-1-Legacy\#Src\Kernel\FooterRead.c" />
+    <ClCompile Include="..\..\RCAM-1-Legacy\#Src\Kernel\Geo.c" />
+    <ClCompile Include="..\..\RCAM-1-Legacy\#Src\Kernel\Operator.c" />
+    <ClCompile Include="..\..\RCAM-1-Legacy\#Src\Kernel\SPrintf.c" />
+    <ClCompile Include="..\..\RCAM-1-Legacy\#Src\Kernel\StringList.c" />
+    <ClCompile Include="..\..\RCAM-1-Legacy\#Src\Kernel\Strings.c" />
+    <ClCompile Include="..\..\RCAM-1-Legacy\#Src\Kernel\Utils.c" />
+    <ClCompile Include="..\..\RCAM-1-Legacy\#Src\Windows\C++\UtilTChar.cpp" />
+    <ClCompile Include="..\..\RCAM-1-Legacy\#Src\Windows\C\File.c" />
+    <ClCompile Include="..\..\RCAM-1-Legacy\#Src\Windows\C\Mutex.c" />
+    <ClCompile Include="..\..\RCAM-1-Legacy\#Src\Windows\C\Thread.c" />
+    <ClCompile Include="ItemGroup.cpp" />
+    <ClCompile Include="FrameReader.cpp" />
+    <ClCompile Include="stdafx.cpp" />
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{C021F747-F288-4745-B408-0D491E422F60}</ProjectGuid>
+    <Keyword>Win32Proj</Keyword>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+    <ProjectName>FrameReader</ProjectName>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <PlatformToolset>v142</PlatformToolset>
+    <CharacterSet>MultiByte</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <PlatformToolset>v142</PlatformToolset>
+    <CharacterSet>MultiByte</CharacterSet>
+    <UseDebugLibraries>true</UseDebugLibraries>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings">
+  </ImportGroup>
+  <ImportGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+    <Import Project="$(VCTargetsPath)Microsoft.CPP.UpgradeFromVC71.props" />
+  </ImportGroup>
+  <ImportGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+    <Import Project="$(VCTargetsPath)Microsoft.CPP.UpgradeFromVC71.props" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup>
+    <_ProjectFileVersion>16.0.31515.66</_ProjectFileVersion>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <OutDir>..\..\_Bin\</OutDir>
+    <IntDir>$(Platform)\$(Configuration)\</IntDir>
+    <LinkIncremental>false</LinkIncremental>
+    <EnableManagedIncrementalBuild>false</EnableManagedIncrementalBuild>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <OutDir>..\..\_Bin\</OutDir>
+    <IntDir>$(Platform)\$(Configuration)\</IntDir>
+    <LinkIncremental>false</LinkIncremental>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <ClCompile>
+      <Optimization>Disabled</Optimization>
+      <AdditionalIncludeDirectories>.;..\..\RCAM-1-Legacy\#Src;..\..\RCAM-1-Legacy\#Src\Autogen;..\..\RCAM-1-Legacy\#Src\UI;..\..\RCAM-1-Legacy\#Src\Kernel;..\..\RCAM-1-Legacy\#Src\Modules;..\..\RCAM-1-Legacy\#Src\Windows;..\..\RCAM-1-Legacy\#Src\Windows\C++;..\..\RCAM-1-Legacy\#Src\Windows\C;(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions>WIN32;_DEBUG;INTEL;_CONSOLE;_CRT_SECURE_NO_WARNINGS;_UNICODE;UNICODE;BUILD_LEXICON;_WINDOWS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <BasicRuntimeChecks>Default</BasicRuntimeChecks>
+      <RuntimeLibrary>MultiThreadedDebug</RuntimeLibrary>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <ObjectFileName>$(IntDir)</ObjectFileName>
+      <ProgramDataBaseFileName>$(IntDir)vc$(PlatformToolsetVersion).pdb</ProgramDataBaseFileName>
+      <BrowseInformationFile>$(IntDir)</BrowseInformationFile>
+      <WarningLevel>Level4</WarningLevel>
+      <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
+      <SDLCheck>true</SDLCheck>
+      <FunctionLevelLinking>false</FunctionLevelLinking>
+      <DisableSpecificWarnings>4201;4206;4366;4244;4100;4473</DisableSpecificWarnings>
+      <StringPooling>true</StringPooling>
+      <SupportJustMyCode>false</SupportJustMyCode>
+      <PrecompiledHeaderOutputFile />
+    </ClCompile>
+    <Link>
+      <AdditionalDependencies>Shlwapi.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <OutputFile>$(OutDir)$(TargetName)$(TargetExt)</OutputFile>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <ProgramDatabaseFile>$(OutDir)$(TargetName).pdb</ProgramDatabaseFile>
+      <SubSystem>Console</SubSystem>
+      <RandomizedBaseAddress>true</RandomizedBaseAddress>
+      <DataExecutionPrevention>
+      </DataExecutionPrevention>
+      <OptimizeReferences>false</OptimizeReferences>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+    </Link>
+    <PostBuildEvent>
+      <Command>
+      </Command>
+    </PostBuildEvent>
+    <PostBuildEvent>
+      <Message>
+      </Message>
+    </PostBuildEvent>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <ClCompile>
+      <PreprocessorDefinitions>WIN32;NDEBUG;_CONSOLE;_CRT_SECURE_NO_WARNINGS;_UNICODE;UNICODE;BUILD_LEXICON;_WINDOWS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <WarningLevel>Level4</WarningLevel>
+      <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
+      <AdditionalIncludeDirectories>.;..\..\RCAM-1-Legacy\#Src;..\..\RCAM-1-Legacy\#Src\Autogen;..\..\RCAM-1-Legacy\#Src\UI;..\..\RCAM-1-Legacy\#Src\Kernel;..\..\RCAM-1-Legacy\#Src\Modules;..\..\RCAM-1-Legacy\#Src\Windows;..\..\RCAM-1-Legacy\#Src\Windows\C++;..\..\RCAM-1-Legacy\#Src\Windows\C;(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <SDLCheck>true</SDLCheck>
+      <Optimization>Disabled</Optimization>
+      <StringPooling>true</StringPooling>
+      <FunctionLevelLinking>false</FunctionLevelLinking>
+      <DisableSpecificWarnings>4201;4206;4366;4244;4100;4473</DisableSpecificWarnings>
+    </ClCompile>
+    <Link>
+      <OutputFile>$(OutDir)$(TargetName)$(TargetExt)</OutputFile>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <SubSystem>Console</SubSystem>
+      <OptimizeReferences>false</OptimizeReferences>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <RandomizedBaseAddress>false</RandomizedBaseAddress>
+      <DataExecutionPrevention>
+      </DataExecutionPrevention>
+      <AdditionalDependencies>Shlwapi.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+    <PostBuildEvent>
+      <Command>
+      </Command>
+    </PostBuildEvent>
+    <PostBuildEvent>
+      <Message>
+      </Message>
+    </PostBuildEvent>
+  </ItemDefinitionGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets">
+  </ImportGroup>
+</Project>

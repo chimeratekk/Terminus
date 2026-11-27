@@ -4,7 +4,7 @@
 //
 //  File:        TokenList.c
 //
-//  Created:     11/27/2026 08:09:14
+//  Created:     11/27/2026 08:22:24
 //
 // Purpose:     Provides Token Lists.
 //
@@ -315,6 +315,27 @@ const char cTokens[TOK_LIST_SIZE] = {
     "COLOR_TRANSPARENT\x0"                        "COLOR_ARGB(0,0,0,0)\x0"
     "CAMERA_SUB_TYPE_WEBCAM_UNKNOWN\x0"           "0\x0"
     "CAMERA_SUB_TYPE_WEBCAM_GENERIC\x0"           "1\x0"
+    "CTRL_TYPE_ROOT\x0"                           "0x00\x0"
+    "CTRL_TYPE_PANEL\x0"                          "0x01\x0"
+    "CTRL_TYPE_DIALOG\x0"                         "0x02\x0"
+    "CTRL_TYPE_SPINNER\x0"                        "0x03\x0"
+    "CTRL_TYPE_CHECK\x0"                          "0x04\x0"
+    "CTRL_TYPE_IMAGE_BUTTON\x0"                   "0x05\x0"
+    "CTRL_TYPE_COLOR_BUTTON\x0"                   "0x06\x0"
+    "CTRL_TYPE_EDIT\x0"                           "0x07\x0"
+    "CTRL_TYPE_ANGLE\x0"                          "0x08\x0"
+    "CTRL_TYPE_SLIDER\x0"                         "0x09\x0"
+    "CTRL_TYPE_TREE_LIST\x0"                      "0x0A\x0"
+    "CTRL_ATTR_NONE\x0"                           "0x00000000\x0"
+    "CTRL_ATTR_ENABLED\x0"                        "0x00000001\x0"
+    "CTRL_ATTR_VISIBLE\x0"                        "0x00000002\x0"
+    "CTRL_ATTR_VISIBLE_ENABLED\x0"                "0x00000003\x0"
+    "CTRL_EV_NONE\x0"                             "0x00\x0"
+    "CTRL_EV_CHANGED\x0"                          "0x01\x0"
+    "CTRL_EV_CLICKED\x0"                          "0x02\x0"
+    "CTRL_EV_PRESSED\x0"                          "0x03\x0"
+    "CTRL_EV_RELEASED\x0"                         "0x04\x0"
+    "CTRL_EV_CLOSED\x0"                           "0x05\x0"
     "DT_TOP\x0"                                   "0x00000000\x0"
     "DT_LEFT\x0"                                  "0x00000000\x0"
     "DT_CENTER\x0"                                "0x00000001\x0"
@@ -606,6 +627,11 @@ const char cTokens[TOK_LIST_SIZE] = {
     "MOD_RET_OK\x0"                               "0x00\x0"
     "MOD_RET_DELAYED_SHUTDOWN\x0"                 "0x01\x0"
     "MOD_RET_FAIL\x0"                             "0x81\x0"
+    "MONITOR_FLAG_NONE\x0"                        "0x00000000\x0"
+    "MONITOR_FLAG_VISIBLE\x0"                     "0x00000001\x0"
+    "MONITOR_FLAG_PRIMARY\x0"                     "0x00000002\x0"
+    "MONITOR_FLAG_SECONDARY\x0"                   "0x00000004\x0"
+    "MONITOR_FLAG_FINALIZED\x0"                   "0x10000000\x0"
     "ORIENT_HORZ\x0"                              "0\x0"
     "ORIENT_VERT\x0"                              "1\x0"
     "ONE_HZ\x0"                                   "1000\x0"
@@ -979,29 +1005,29 @@ const unsigned long cTokenMap[26] = {
         0,  // A
      1978,  // B
      2357,  // C
-     7818,  // D
-     8854,  // E
-     8892,  // F
-    12073,  // G
-    14933,  // H
-    15006,  // I
-    15006,  // J
-    15006,  // K
-    15225,  // L
-    15334,  // M
-    15816,  // N
-    15816,  // O
-    16087,  // P
-    16107,  // Q
-    16107,  // R
-    19403,  // S
-    22689,  // T
-    22770,  // U
-    22929,  // V
-    23364,  // W
-    23364,  // X
-    24150,  // Y
-    24292,  // Z
+     8313,  // D
+     9349,  // E
+     9387,  // F
+    12568,  // G
+    15428,  // H
+    15501,  // I
+    15501,  // J
+    15501,  // K
+    15720,  // L
+    15829,  // M
+    16472,  // N
+    16472,  // O
+    16743,  // P
+    16763,  // Q
+    16763,  // R
+    20059,  // S
+    23345,  // T
+    23426,  // U
+    23585,  // V
+    24020,  // W
+    24020,  // X
+    24806,  // Y
+    24948,  // Z
 };
 // cTokenMap[]
 

@@ -12,20 +12,20 @@
 
 #define VERSION_PROJECT                  'Odin'
 
-#define VERSION_CRC32                    0x00000000
-#define VERSION_YEAR                     23
-#define VERSION_MONTH                    4
-#define VERSION_DAY                      13
-#define VERSION_BUILD                    42
+#define VERSION_CRC32                    0xA390542B
+#define VERSION_YEAR                     26
+#define VERSION_MONTH                    11
+#define VERSION_DAY                      27
+#define VERSION_BUILD                    43
 
 #define VERSION_COMMIT_BRANCH            "master"
-#define VERSION_COMMIT_HASH              "903f783f7636b40bea3d8836a7c02a4bd6f30706"
+#define VERSION_COMMIT_HASH              "95c76a476b3321e2d98a3d148830c8cd3068dd74"
 #define VERSION_COMMIT_AUTHOR            "AJones"
-#define VERSION_COMMIT_AUTHOR_TIME       "Tue Apr 11 15:37:30 2023 -0400"
+#define VERSION_COMMIT_AUTHOR_TIME       "Fri Nov 27 08:18:12 2026 -0500"
 #define VERSION_COMMIT_COMMITER          "AJones"
-#define VERSION_COMMIT_COMMITER_TIME     "Tue Apr 11 15:37:30 2023 -0400"
-#define VERSION_COMMIT_COMMENT           "Size on Boxes'"
+#define VERSION_COMMIT_COMMITER_TIME     "Fri Nov 27 08:18:12 2026 -0500"
+#define VERSION_COMMIT_COMMENT           "Terminus: the existing GDI+ shell, as found'"
 
-#define SZ_VERSION                       "v23.4.13.42"
+#define SZ_VERSION                       "v26.11.27.43"
 
  // version.h

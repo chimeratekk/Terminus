@@ -1,16 +1,25 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup Label="ProjectConfigurations">
     <ProjectConfiguration Include="Debug|x64">
       <Configuration>Debug</Configuration>
       <Platform>x64</Platform>
     </ProjectConfiguration>
+    <ProjectConfiguration Include="Debug GDI|x64">
+      <Configuration>Debug GDI</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
     <ProjectConfiguration Include="Release|x64">
       <Configuration>Release</Configuration>
       <Platform>x64</Platform>
     </ProjectConfiguration>
+    <ProjectConfiguration Include="Release GDI|x64">
+      <Configuration>Release GDI</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="..\..\Rival\_Ctrls\Item.cpp" />
     <ClCompile Include="..\..\Rival\_Kernel\Application.c" />
     <ClCompile Include="..\..\Rival\_Kernel\Bucket.c" />
     <ClCompile Include="..\..\Rival\_Kernel\Buff.c" />
@@ -45,6 +54,7 @@
     <ClCompile Include="..\..\Rival\_UI\UI_Brush.cpp" />
     <ClCompile Include="..\..\Rival\_UI\UI_Color.cpp" />
     <ClCompile Include="..\..\Rival\_UI\UI_Draw.cpp" />
+    <ClCompile Include="..\..\Rival\_UI\UI_Draw_SDL.cpp" />
     <ClCompile Include="..\..\Rival\_UI\UI_Font.cpp" />
     <ClCompile Include="..\..\Rival\_UI\UI_Pen.cpp" />
     <ClCompile Include="..\..\Rival\_UI\UI_Point.cpp" />
@@ -52,14 +62,22 @@
     <ClCompile Include="..\..\Rival\_UI\UI_Resource.cpp" />
     <ClCompile Include="..\..\Rival\_UI\UI_Surface.cpp" />
     <ClCompile Include="..\..\Rival\_UI\UI_Text.cpp" />
+    <ClCompile Include="..\..\Rival\_UI\UI_Text_SDL.cpp" />
     <ClCompile Include="..\..\Rival\_UI\UseGdiPlus.cpp" />
+    <ClCompile Include="..\..\Rival\_Windows\C++\List.cpp" />
+    <ClCompile Include="..\..\Rival\_Windows\cgif-main\GIF.cpp" />
+    <ClCompile Include="..\..\Rival\_Windows\cgif-main\src\cgif.c" />
+    <ClCompile Include="..\..\Rival\_Windows\cgif-main\src\cgif_raw.c" />
+    <ClCompile Include="..\..\Rival\_Windows\cgif-main\src\cgif_rgb.c" />
+    <ClCompile Include="..\..\Rival\_Windows\C\AES.c" />
     <ClCompile Include="..\..\Rival\_Windows\C\File.c" />
     <ClCompile Include="..\..\Rival\_Windows\C\Mutex.c" />
+    <ClCompile Include="..\..\Rival\_Windows\C\SHA.c" />
     <ClCompile Include="..\..\Rival\_Windows\C\SOK.c" />
+    <ClCompile Include="..\..\Rival\_Windows\C\UART.c" />
     <ClCompile Include="..\..\Rival\_Windows\C\StringsW.c" />
     <ClCompile Include="..\..\Rival\_Windows\C\Thread.c" />
     <ClCompile Include="..\..\Rival\_Windows\C\Trace.c" />
-    <ClCompile Include="..\..\Rival\_Windows\C\UART.c" />
     <ClCompile Include="..\..\Rival\_Windows\C\UtilTChar.c" />
     <ClCompile Include="..\..\Rival\_Windows\C++\Process.cpp" />
     <ClCompile Include="..\..\Rival\_Windows\C++\Registry.cpp" />
@@ -72,16 +90,25 @@
     <ClCompile Include="Autogen\TokenList.c" />
     <ClCompile Include="Autogen\version.c" />
     <ClCompile Include="Board.c" />
-    <ClCompile Include="Ctrl.cpp" />
+    <ClCompile Include="..\..\Rival\_Ctrls\Ctrl.cpp" />
+    <ClCompile Include="..\..\Rival\_Ctrls\CtrlCheck.cpp" />
+    <ClCompile Include="..\..\Rival\_Ctrls\CtrlEdit.cpp" />
+    <ClCompile Include="..\..\Rival\_Ctrls\CtrlTreeList.cpp" />
+    <ClCompile Include="..\..\Rival\_Ctrls\CtrlImageButton.cpp" />
+    <ClCompile Include="..\..\Rival\_Ctrls\CtrlSlider.cpp" />
+    <ClCompile Include="..\..\Rival\_Ctrls\CtrlSpinner.cpp" />
     <ClCompile Include="Device.c" />
-    <ClCompile Include="Monitor.cpp" />
-    <ClCompile Include="Panel.cpp" />
+    <ClCompile Include="..\..\Rival\_Ctrls\Dialog.cpp" />
+    <ClCompile Include="GE.cpp" />
+    <ClCompile Include="..\..\Rival\_Ctrls\Monitor.cpp" />
+    <ClCompile Include="..\..\Rival\_Ctrls\Panel.cpp" />
+    <ClCompile Include="Session.cpp" />
     <ClCompile Include="PanelView.cpp" />
     <ClCompile Include="Project.cpp" />
-    <ClCompile Include="Session.cpp" />
     <ClCompile Include="stdafx.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="..\..\Rival\_Ctrls\Item.hpp" />
     <ClInclude Include="..\..\Rival\_Kernel\Application.h" />
     <ClInclude Include="..\..\Rival\_Kernel\App_Types.h" />
     <ClInclude Include="..\..\Rival\_Kernel\Base.h" />
@@ -124,6 +151,7 @@
     <ClInclude Include="..\..\Rival\_UI\UI_Brush.hpp" />
     <ClInclude Include="..\..\Rival\_UI\UI_Color.hpp" />
     <ClInclude Include="..\..\Rival\_UI\UI_Draw.hpp" />
+    <ClInclude Include="..\..\Rival\_UI\UI_DC.hpp" />
     <ClInclude Include="..\..\Rival\_UI\UI_Font.hpp" />
     <ClInclude Include="..\..\Rival\_UI\UI_Pen.hpp" />
     <ClInclude Include="..\..\Rival\_UI\UI_Point.hpp" />
@@ -132,13 +160,19 @@
     <ClInclude Include="..\..\Rival\_UI\UI_Surface.hpp" />
     <ClInclude Include="..\..\Rival\_UI\UI_Text.hpp" />
     <ClInclude Include="..\..\Rival\_UI\UseGdiPlus.hpp" />
+    <ClInclude Include="..\..\Rival\_Windows\C++\List.hpp" />
+    <ClInclude Include="..\..\Rival\_Windows\cgif-main\GIF.hpp" />
+    <ClInclude Include="..\..\Rival\_Windows\cgif-main\inc\cgif.h" />
+    <ClInclude Include="..\..\Rival\_Windows\cgif-main\inc\cgif_raw.h" />
+    <ClInclude Include="..\..\Rival\_Windows\C\AES.h" />
     <ClInclude Include="..\..\Rival\_Windows\C\File.h" />
     <ClInclude Include="..\..\Rival\_Windows\C\Mutex.h" />
+    <ClInclude Include="..\..\Rival\_Windows\C\SHA.h" />
     <ClInclude Include="..\..\Rival\_Windows\C\SOK.h" />
+    <ClInclude Include="..\..\Rival\_Windows\C\UART.h" />
     <ClInclude Include="..\..\Rival\_Windows\C\StringsW.h" />
     <ClInclude Include="..\..\Rival\_Windows\C\Thread.h" />
     <ClInclude Include="..\..\Rival\_Windows\C\Trace.h" />
-    <ClInclude Include="..\..\Rival\_Windows\C\UART.h" />
     <ClInclude Include="..\..\Rival\_Windows\C\UtilTChar.h" />
     <ClInclude Include="..\..\Rival\_Windows\C++\Process.hpp" />
     <ClInclude Include="..\..\Rival\_Windows\C++\Registry.hpp" />
@@ -151,20 +185,26 @@
     <ClInclude Include="Autogen\TokenList.h" />
     <ClInclude Include="Autogen\Version.h" />
     <ClInclude Include="Board.h" />
-    <ClInclude Include="Ctrl.hpp" />
+    <ClInclude Include="..\..\Rival\_Ctrls\Ctrl.hpp" />
+    <ClInclude Include="..\..\Rival\_Ctrls\CtrlCheck.hpp" />
+    <ClInclude Include="..\..\Rival\_Ctrls\CtrlEdit.hpp" />
+    <ClInclude Include="..\..\Rival\_Ctrls\CtrlTreeList.hpp" />
+    <ClInclude Include="..\..\Rival\_Ctrls\CtrlImageButton.hpp" />
+    <ClInclude Include="..\..\Rival\_Ctrls\CtrlSlider.hpp" />
+    <ClInclude Include="..\..\Rival\_Ctrls\CtrlSpinner.hpp" />
     <ClInclude Include="Device.h" />
-    <ClInclude Include="Monitor.hpp" />
-    <ClInclude Include="Panel.hpp" />
+    <ClInclude Include="..\..\Rival\_Ctrls\Dialog.hpp" />
+    <ClInclude Include="GE.hpp" />
+    <ClInclude Include="..\..\Rival\_Ctrls\Monitor.hpp" />
+    <ClInclude Include="..\..\Rival\_Ctrls\Panel.hpp" />
+    <ClInclude Include="Session.hpp" />
     <ClInclude Include="PanelView.hpp" />
     <ClInclude Include="Project.hpp" />
     <ClInclude Include="resource.h" />
-    <ClInclude Include="Session.hpp" />
     <ClInclude Include="stdafx.h" />
     <ClInclude Include="targetver.h" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="..\#Resources\16x16.psd" />
-    <None Include="..\#Resources\32x32.psd" />
     <None Include="Autogen\.tokenize" />
     <None Include="Autogen\.version" />
   </ItemGroup>
@@ -175,19 +215,19 @@
   <ItemGroup>
     <Font Include="..\_Resources\Fonts\CascadiaCode.ttf" />
     <Font Include="..\_Resources\Fonts\CascadiaMono.ttf" />
-    <Font Include="..\_Resources\Fonts\Steamwreck-07pd.ttf" />
-    <Font Include="..\_Resources\Fonts\SteamwreckBold-e3Xp.ttf" />
+  </ItemGroup>
+  <ItemGroup>
+    <Image Include="..\_Resources\Check-1x2-01.png" />
+    <Image Include="..\_Resources\DialogProp-1x1-01.png" />
+    <Image Include="..\_Resources\DialogProp-1x1-02.png" />
+    <Image Include="..\_Resources\ImageButton-1x3-04.png" />
+    <Image Include="..\_Resources\Spinner-4x4-01.png" />
+    <Image Include="..\_Resources\Tools-4x20-01.png" />
+    <Image Include="32x32.ico" />
+    <Image Include="16x16.ico" />
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="Terminus.rc" />
-  </ItemGroup>
-  <ItemGroup>
-    <Image Include="..\_Resources\16x16.ico" />
-    <Image Include="..\_Resources\16x16.png" />
-    <Image Include="..\_Resources\32x32.ico" />
-    <Image Include="..\_Resources\32x32.png" />
-    <Image Include="project.ico" />
-    <Image Include="small.ico" />
   </ItemGroup>
   <PropertyGroup Label="Globals">
     <VCProjectVersion>16.0</VCProjectVersion>
@@ -205,7 +245,19 @@
     <WholeProgramOptimization>false</WholeProgramOptimization>
     <CharacterSet>Unicode</CharacterSet>
   </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release GDI|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v145</PlatformToolset>
+    <WholeProgramOptimization>false</WholeProgramOptimization>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
   <PropertyGroup Label="Configuration" Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <PlatformToolset>v145</PlatformToolset>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Label="Configuration" Condition="'$(Configuration)|$(Platform)'=='Debug GDI|x64'">
     <PlatformToolset>v145</PlatformToolset>
     <UseDebugLibraries>true</UseDebugLibraries>
     <CharacterSet>Unicode</CharacterSet>
@@ -223,16 +275,40 @@
   </ImportGroup>
   <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
     <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+    <Import Project="..\SDL3\SDL3.props" />
+    <Import Project="..\SDL3_ttf\SDL3_ttf.props" />
+    <Import Project="..\SDL3_image\SDL3_image.props" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug GDI|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+    <Import Project="..\SDL3\SDL3.props" />
   </ImportGroup>
   <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
     <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+    <Import Project="..\SDL3\SDL3.props" />
+    <Import Project="..\SDL3_ttf\SDL3_ttf.props" />
+    <Import Project="..\SDL3_image\SDL3_image.props" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release GDI|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+    <Import Project="..\SDL3\SDL3.props" />
   </ImportGroup>
   <PropertyGroup Label="UserMacros" />
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
     <OutDir>..\_Bin\</OutDir>
     <LinkIncremental>true</LinkIncremental>
   </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug GDI|x64'">
+    <TargetName>Terminus_GDI</TargetName>
+    <OutDir>..\_Bin\</OutDir>
+    <LinkIncremental>true</LinkIncremental>
+  </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <LinkIncremental>true</LinkIncremental>
+    <OutDir>..\_Bin\</OutDir>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release GDI|x64'">
+    <TargetName>Terminus_GDI</TargetName>
     <LinkIncremental>true</LinkIncremental>
     <OutDir>..\_Bin\</OutDir>
   </PropertyGroup>
@@ -268,11 +344,11 @@
     <ClCompile>
       <WarningLevel>Level4</WarningLevel>
       <SDLCheck>true</SDLCheck>
-      <PreprocessorDefinitions>WIN32;NDEBUG;_DEBUG;_WINDOWS;_CRT_SECURE_NO_WARNINGS;_WINSOCK_DEPRECATED_NO_WARNINGS;BUILD_TERMINUS;USE_KERNEL;USE_GDI_PLUS;USE_UI;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <PreprocessorDefinitions>WIN32;NDEBUG;_DEBUG;_WINDOWS;_CRT_SECURE_NO_WARNINGS;_WINSOCK_DEPRECATED_NO_WARNINGS;BUILD_TERMINUS;USE_KERNEL;USE_SDL3;USE_GDI_PLUS;USE_UI;xUSE_GSTREAMER;GM;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>Default</ConformanceMode>
-      <AdditionalIncludeDirectories>.;AutoGen;..\..\Rival\_Kernel;..\..\Rival\_Modules;..\..\Rival\_UI;..\_Ctrls;..\..\Rival\_Windows;..\..\Rival\_Windows\C;..\..\Rival\_Windows\C++;..\..\Rival\_Windows\Zip;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
-      <RuntimeLibrary>MultiThreadedDebugDLL</RuntimeLibrary>
-      <DisableSpecificWarnings>4201;4244;4127</DisableSpecificWarnings>
+      <AdditionalIncludeDirectories>.;AutoGen;..\..\Rival\_Kernel;..\..\Rival\_Ctrls;..\..\Rival\_Modules;..\..\Rival\_UI;..\..\Rival\_Windows;..\..\Rival\_Windows\C;..\..\Rival\_Windows\C++;..\..\Rival\_Windows\Zip;..\..\Rival\_Windows\cgif-main;..\..\Rival\_Windows\cgif-main\inc;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <RuntimeLibrary>MultiThreadedDebug</RuntimeLibrary>
+      <DisableSpecificWarnings>4201;4244;4127;4611</DisableSpecificWarnings>
       <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
       <IntrinsicFunctions>true</IntrinsicFunctions>
       <FunctionLevelLinking>false</FunctionLevelLinking>
@@ -283,10 +359,11 @@
       <AdditionalLibraryDirectories>%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
       <DelayLoadDLLs>
       </DelayLoadDLLs>
-      <AdditionalDependencies>%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalDependencies>comctl32.lib;setupapi.lib;ws2_32.lib;%(AdditionalDependencies)</AdditionalDependencies>
     </Link>
     <PreBuildEvent>
-      <Command>Autogen\tokenize.exe</Command>
+      <Command>Autogen\tokenize.exe
+REM Autogen\version.exe</Command>
     </PreBuildEvent>
     <PreBuildEvent>
       <Message>Tokenizing...</Message>
@@ -294,7 +371,46 @@
     <PostBuildEvent>
       <Command>
       </Command>
-      <Message>Versioning...</Message>
+      <Message>
+      </Message>
+    </PostBuildEvent>
+    <Manifest>
+      <EnableDpiAwareness>true</EnableDpiAwareness>
+    </Manifest>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug GDI|x64'">
+    <ClCompile>
+      <WarningLevel>Level4</WarningLevel>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>WIN32;NDEBUG;_DEBUG;_WINDOWS;_CRT_SECURE_NO_WARNINGS;_WINSOCK_DEPRECATED_NO_WARNINGS;BUILD_TERMINUS;USE_KERNEL;USE_GDI_PLUS;USE_UI;xUSE_GSTREAMER;GM;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>Default</ConformanceMode>
+      <AdditionalIncludeDirectories>.;AutoGen;..\..\Rival\_Kernel;..\..\Rival\_Ctrls;..\..\Rival\_Modules;..\..\Rival\_UI;..\..\Rival\_Windows;..\..\Rival\_Windows\C;..\..\Rival\_Windows\C++;..\..\Rival\_Windows\Zip;..\..\Rival\_Windows\cgif-main;..\..\Rival\_Windows\cgif-main\inc;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <RuntimeLibrary>MultiThreadedDebug</RuntimeLibrary>
+      <DisableSpecificWarnings>4201;4244;4127;4611</DisableSpecificWarnings>
+      <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <FunctionLevelLinking>false</FunctionLevelLinking>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <AdditionalLibraryDirectories>%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <DelayLoadDLLs>
+      </DelayLoadDLLs>
+      <AdditionalDependencies>comctl32.lib;setupapi.lib;ws2_32.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+    <PreBuildEvent>
+      <Command>Autogen\tokenize.exe
+REM Autogen\version.exe</Command>
+    </PreBuildEvent>
+    <PreBuildEvent>
+      <Message>Tokenizing...</Message>
+    </PreBuildEvent>
+    <PostBuildEvent>
+      <Command>
+      </Command>
+      <Message>
+      </Message>
     </PostBuildEvent>
     <Manifest>
       <EnableDpiAwareness>true</EnableDpiAwareness>
@@ -306,20 +422,57 @@
       <FunctionLevelLinking>false</FunctionLevelLinking>
       <IntrinsicFunctions>true</IntrinsicFunctions>
       <SDLCheck>true</SDLCheck>
-      <PreprocessorDefinitions>WIN32;NDEBUG;_WINDOWS;_CRT_SECURE_NO_WARNINGS;_WINSOCK_DEPRECATED_NO_WARNINGS;BUILD_TERMINUS;USE_KERNEL;USE_GDI_PLUS;USE_UI;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <PreprocessorDefinitions>WIN32;NDEBUG;_WINDOWS;_CRT_SECURE_NO_WARNINGS;_WINSOCK_DEPRECATED_NO_WARNINGS;BUILD_TERMINUS;USE_KERNEL;USE_SDL3;USE_GDI_PLUS;USE_UI;xUSE_GSTREAMER;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>Default</ConformanceMode>
-      <AdditionalIncludeDirectories>.;AutoGen;..\_Kernel;..\_Modules;..\_UI;..\_Ctrls;..\_Windows;..\_Windows\C;..\_Windows\C++;..\_Windows\Zip</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>.;AutoGen;..\..\Rival\_Kernel;..\..\Rival\_Ctrls;..\..\Rival\_Modules;..\..\Rival\_UI;..\..\Rival\_Windows;..\..\Rival\_Windows\C;..\..\Rival\_Windows\C++;..\..\Rival\_Windows\Zip;..\..\Rival\_Windows\cgif-main;..\..\Rival\_Windows\cgif-main\inc;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <Optimization>Disabled</Optimization>
       <WholeProgramOptimization>false</WholeProgramOptimization>
       <SupportJustMyCode>true</SupportJustMyCode>
       <BasicRuntimeChecks>EnableFastChecks</BasicRuntimeChecks>
-      <DisableSpecificWarnings>4201;4244;4127</DisableSpecificWarnings>
-      <RuntimeLibrary>MultiThreadedDebugDLL</RuntimeLibrary>
+      <DisableSpecificWarnings>4201;4244;4127;4611</DisableSpecificWarnings>
+      <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
     </ClCompile>
     <Link>
       <SubSystem>Windows</SubSystem>
       <GenerateDebugInformation>false</GenerateDebugInformation>
       <AdditionalLibraryDirectories>%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalDependencies>comctl32.lib;setupapi.lib;ws2_32.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+    <PreBuildEvent>
+      <Command>Autogen\Tokenize.exe</Command>
+      <Message>Tokenizing...</Message>
+    </PreBuildEvent>
+    <PostBuildEvent>
+      <Command>Autogen\Version.exe</Command>
+    </PostBuildEvent>
+    <PostBuildEvent>
+      <Message>Versioning...</Message>
+    </PostBuildEvent>
+    <Manifest>
+      <EnableDpiAwareness>true</EnableDpiAwareness>
+    </Manifest>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release GDI|x64'">
+    <ClCompile>
+      <WarningLevel>Level4</WarningLevel>
+      <FunctionLevelLinking>false</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>WIN32;NDEBUG;_WINDOWS;_CRT_SECURE_NO_WARNINGS;_WINSOCK_DEPRECATED_NO_WARNINGS;BUILD_TERMINUS;USE_KERNEL;USE_GDI_PLUS;USE_UI;xUSE_GSTREAMER;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>Default</ConformanceMode>
+      <AdditionalIncludeDirectories>.;AutoGen;..\..\Rival\_Kernel;..\..\Rival\_Ctrls;..\..\Rival\_Modules;..\..\Rival\_UI;..\..\Rival\_Windows;..\..\Rival\_Windows\C;..\..\Rival\_Windows\C++;..\..\Rival\_Windows\Zip;..\..\Rival\_Windows\cgif-main;..\..\Rival\_Windows\cgif-main\inc;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <Optimization>Disabled</Optimization>
+      <WholeProgramOptimization>false</WholeProgramOptimization>
+      <SupportJustMyCode>true</SupportJustMyCode>
+      <BasicRuntimeChecks>EnableFastChecks</BasicRuntimeChecks>
+      <DisableSpecificWarnings>4201;4244;4127;4611</DisableSpecificWarnings>
+      <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>false</GenerateDebugInformation>
+      <AdditionalLibraryDirectories>%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalDependencies>comctl32.lib;setupapi.lib;ws2_32.lib;%(AdditionalDependencies)</AdditionalDependencies>
     </Link>
     <PreBuildEvent>
       <Command>Autogen\Tokenize.exe</Command>

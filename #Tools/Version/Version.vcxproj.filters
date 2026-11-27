@@ -1,0 +1,135 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <ClCompile Include="..\..\Kernel\CRC.c">
+      <Filter>Kernel</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\Kernel\Geo.c">
+      <Filter>Kernel</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\Kernel\SPrintf.c">
+      <Filter>Kernel</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\Kernel\StringList.c">
+      <Filter>Kernel</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\Kernel\Strings.c">
+      <Filter>Kernel</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\Kernel\Utils.c">
+      <Filter>Kernel</Filter>
+    </ClCompile>
+    <ClCompile Include="Process.cpp">
+      <Filter>Source</Filter>
+    </ClCompile>
+    <ClCompile Include="stdafx.cpp">
+      <Filter>Source</Filter>
+    </ClCompile>
+    <ClCompile Include="Version.cpp">
+      <Filter>Source</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\Windows\C\File.c">
+      <Filter>Windows\C</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\Windows\C\Mutex.c">
+      <Filter>Windows\C</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\Windows\C\Thread.c">
+      <Filter>Windows\C</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\Windows\C\UtilTChar.c">
+      <Filter>Windows\C</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\Kernel\SilentFail.c">
+      <Filter>Kernel</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\Kernel\Log.c">
+      <Filter>Kernel</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\Windows\C\Trace.c">
+      <Filter>Windows\C</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\Kernel\UTM.c">
+      <Filter>Kernel</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="..\..\Kernel\Base.h">
+      <Filter>Kernel</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Kernel\BaseTypes.h">
+      <Filter>Kernel</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Kernel\CRC.h">
+      <Filter>Kernel</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Kernel\Geo.h">
+      <Filter>Kernel</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Kernel\SPrintf.h">
+      <Filter>Kernel</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Kernel\StringList.h">
+      <Filter>Kernel</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Kernel\Strings.h">
+      <Filter>Kernel</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Kernel\Utils.h">
+      <Filter>Kernel</Filter>
+    </ClInclude>
+    <ClInclude Include="Board.h">
+      <Filter>Source</Filter>
+    </ClInclude>
+    <ClInclude Include="Process.h">
+      <Filter>Source</Filter>
+    </ClInclude>
+    <ClInclude Include="stdafx.h">
+      <Filter>Source</Filter>
+    </ClInclude>
+    <ClInclude Include="targetver.h">
+      <Filter>Source</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Windows\C\File.h">
+      <Filter>Windows\C</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Windows\C\Mutex.h">
+      <Filter>Windows\C</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Windows\C\Thread.h">
+      <Filter>Windows\C</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Windows\C\UtilTChar.h">
+      <Filter>Windows\C</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Kernel\SilentFail.h">
+      <Filter>Kernel</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Kernel\Log.h">
+      <Filter>Kernel</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Windows\C\Trace.h">
+      <Filter>Windows\C</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Kernel\UTM.h">
+      <Filter>Kernel</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="Windows">
+      <UniqueIdentifier>{ad543970-a48e-42e6-8e5a-b0a68e9c0795}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Windows\C">
+      <UniqueIdentifier>{928ddeb2-f02d-4f74-8bec-b6c56daa3ca0}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="AutoGen">
+      <UniqueIdentifier>{1c024604-5e81-4a74-b765-b7004e3a0935}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Kernel">
+      <UniqueIdentifier>{f7d35cbb-15b0-4a9e-9831-a4ee59cc7e06}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source">
+      <UniqueIdentifier>{22f00ce7-8ae3-4727-81cb-a931dae112d8}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+</Project>

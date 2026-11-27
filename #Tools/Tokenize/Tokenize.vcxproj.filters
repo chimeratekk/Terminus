@@ -1,0 +1,130 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="Source Files">
+      <UniqueIdentifier>{4FC737F1-C7A5-4376-A066-2A32D752A2FF}</UniqueIdentifier>
+      <Extensions>cpp;c;cxx;def;odl;idl;hpj;bat;asm;asmx;h</Extensions>
+    </Filter>
+    <Filter Include="Windows">
+      <UniqueIdentifier>{b2629fd9-eaf1-40fd-94b6-fcdc04baa068}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Kernel">
+      <UniqueIdentifier>{649afbea-f432-4320-98ee-d0896f1dc8f5}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Windows\C">
+      <UniqueIdentifier>{934e55ca-bda5-4f5b-8063-39f4df1782b7}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="..\..\Kernel\Base.h">
+      <Filter>Kernel</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Kernel\BaseTypes.h">
+      <Filter>Kernel</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Kernel\CRC.h">
+      <Filter>Kernel</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Kernel\Geo.h">
+      <Filter>Kernel</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Kernel\Utils.h">
+      <Filter>Kernel</Filter>
+    </ClInclude>
+    <ClInclude Include="Board.h">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Windows\C\File.h">
+      <Filter>Windows\C</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Windows\C\Mutex.h">
+      <Filter>Windows\C</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Windows\C\Thread.h">
+      <Filter>Windows\C</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Windows\C\UtilTChar.h">
+      <Filter>Windows\C</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Windows\C\Trace.h">
+      <Filter>Windows\C</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Kernel\SPrintf.h">
+      <Filter>Kernel</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Kernel\StringList.h">
+      <Filter>Kernel</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Kernel\Strings.h">
+      <Filter>Kernel</Filter>
+    </ClInclude>
+    <ClInclude Include="ItemGroup.hpp">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="Token.hpp">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="stdafx.h">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Kernel\DataItem.h">
+      <Filter>Kernel</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Kernel\SilentFail.h">
+      <Filter>Kernel</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="..\..\Kernel\CRC.c">
+      <Filter>Kernel</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\Kernel\Geo.c">
+      <Filter>Kernel</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\Kernel\Utils.c">
+      <Filter>Kernel</Filter>
+    </ClCompile>
+    <ClCompile Include="ItemGroup.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="stdafx.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Token.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Tokenize.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\Windows\C\File.c">
+      <Filter>Windows\C</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\Windows\C\Mutex.c">
+      <Filter>Windows\C</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\Windows\C\Thread.c">
+      <Filter>Windows\C</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\Windows\C\UtilTChar.c">
+      <Filter>Windows\C</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\Windows\C\Trace.c">
+      <Filter>Windows\C</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\Kernel\SPrintf.c">
+      <Filter>Kernel</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\Kernel\StringList.c">
+      <Filter>Kernel</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\Kernel\Strings.c">
+      <Filter>Kernel</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\Kernel\DataItem.c">
+      <Filter>Kernel</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\Kernel\SilentFail.c">
+      <Filter>Kernel</Filter>
+    </ClCompile>
+  </ItemGroup>
+</Project>

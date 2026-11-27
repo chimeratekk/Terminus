@@ -21,10 +21,23 @@
 
 #include "Base.h"
 
+#ifdef USE_GPS
+	#include "M_GPS.h"
+#endif
+
+#ifdef USE_YOCTO
+	#include "M_YOCTO.h"
+#endif
+
+#ifdef USE_SYNC
+	#include "M_SYNC.h"
+#endif
+
 
 // *** D E F I N E S ******************************************************************************
 
-#define DEV_ID_US			0
+#define DEV_ID_RIVAL		0
+#define DEV_ID_US			DEV_ID_RIVAL		// Terminus itself (SLIP address)
 #define DEV_ID_CLIENT		1
 
 

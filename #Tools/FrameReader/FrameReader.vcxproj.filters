@@ -1,0 +1,145 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="Source Files">
+      <UniqueIdentifier>{4FC737F1-C7A5-4376-A066-2A32D752A2FF}</UniqueIdentifier>
+      <Extensions>cpp;c;cxx;def;odl;idl;hpj;bat;asm;asmx;h</Extensions>
+    </Filter>
+    <Filter Include="Odin">
+      <UniqueIdentifier>{7abe2d16-535a-4b95-b640-2ecce2aefb2e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="AutoGen">
+      <UniqueIdentifier>{834c7d44-bfb2-45c3-a89d-de3d3db3439f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Odin\Autogen">
+      <UniqueIdentifier>{a3cd8ffd-d369-400f-981a-09caa5dd6f97}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Odin\Kernel">
+      <UniqueIdentifier>{bb89a489-50f6-4a3c-85e7-2ff0f9533a05}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Windows">
+      <UniqueIdentifier>{b2629fd9-eaf1-40fd-94b6-fcdc04baa068}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Windows\C++">
+      <UniqueIdentifier>{0c6cae8b-f0f2-4b63-80a8-2d479ebc4216}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Windows\C">
+      <UniqueIdentifier>{33622201-1d99-4a93-905b-4940fcea1b0b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Odin\Modules">
+      <UniqueIdentifier>{a3dc08c7-8508-461e-961d-e15424852b11}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="Board.h">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="stdafx.h">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="ItemGroup.h">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\RCAM-1-Legacy\#Src\Kernel\Base.h">
+      <Filter>Odin\Kernel</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\RCAM-1-Legacy\#Src\Kernel\Operator.h">
+      <Filter>Odin\Kernel</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\RCAM-1-Legacy\#Src\Kernel\SPrintf.h">
+      <Filter>Odin\Kernel</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\RCAM-1-Legacy\#Src\Kernel\StringList.h">
+      <Filter>Odin\Kernel</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\RCAM-1-Legacy\#Src\Kernel\Strings.h">
+      <Filter>Odin\Kernel</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\RCAM-1-Legacy\#Src\Kernel\Utils.h">
+      <Filter>Odin\Kernel</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\RCAM-1-Legacy\#Src\Windows\C++\UtilTChar.h">
+      <Filter>Windows\C++</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\RCAM-1-Legacy\#Src\Windows\C\File.h">
+      <Filter>Windows\C</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\RCAM-1-Legacy\#Src\Kernel\Geo.h">
+      <Filter>Odin\Kernel</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\RCAM-1-Legacy\#Src\Kernel\DataItem.h">
+      <Filter>Odin\Kernel</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\RCAM-1-Legacy\#Src\Kernel\BaseTypes.h">
+      <Filter>Odin\Kernel</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\RCAM-1-Legacy\#Src\Kernel\CRC.h">
+      <Filter>Odin\Kernel</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\RCAM-1-Legacy\#Src\Kernel\FooterRead.h">
+      <Filter>Odin\Kernel</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\RCAM-1-Legacy\#Src\Modules\M_GPS.h">
+      <Filter>Odin\Modules</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\RCAM-1-Legacy\#Src\Modules\M_SENSOR.h">
+      <Filter>Odin\Modules</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\RCAM-1-Legacy\#Src\Windows\C\Mutex.h">
+      <Filter>Windows\C</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\RCAM-1-Legacy\#Src\Windows\C\Thread.h">
+      <Filter>Windows\C</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="FrameReader.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="stdafx.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="ItemGroup.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\RCAM-1-Legacy\#Src\Kernel\Operator.c">
+      <Filter>Odin\Kernel</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\RCAM-1-Legacy\#Src\Kernel\SPrintf.c">
+      <Filter>Odin\Kernel</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\RCAM-1-Legacy\#Src\Kernel\StringList.c">
+      <Filter>Odin\Kernel</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\RCAM-1-Legacy\#Src\Kernel\Strings.c">
+      <Filter>Odin\Kernel</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\RCAM-1-Legacy\#Src\Kernel\Utils.c">
+      <Filter>Odin\Kernel</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\RCAM-1-Legacy\#Src\Windows\C++\UtilTChar.cpp">
+      <Filter>Windows\C++</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\RCAM-1-Legacy\#Src\Windows\C\File.c">
+      <Filter>Windows\C</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\RCAM-1-Legacy\#Src\Kernel\Geo.c">
+      <Filter>Odin\Kernel</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\RCAM-1-Legacy\#Src\Kernel\DataItem.c">
+      <Filter>Odin\Kernel</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\RCAM-1-Legacy\#Src\Kernel\CRC.c">
+      <Filter>Odin\Kernel</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\RCAM-1-Legacy\#Src\Kernel\FooterRead.c">
+      <Filter>Odin\Kernel</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\RCAM-1-Legacy\#Src\Windows\C\Mutex.c">
+      <Filter>Windows\C</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\RCAM-1-Legacy\#Src\Windows\C\Thread.c">
+      <Filter>Windows\C</Filter>
+    </ClCompile>
+  </ItemGroup>
+</Project>

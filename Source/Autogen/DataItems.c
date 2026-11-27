@@ -4,7 +4,7 @@
 //
 //  File:        DataItems.c
 //
-//  Created:     11/27/2026 08:09:14
+//  Created:     11/27/2026 08:22:24
 //
 // Purpose:      Provides DataItem Lists.
 //
@@ -16,6 +16,68 @@
 #include "DataItems.h"
 
 // *** cDataItems *********************************************************************************
+
+// *** cMonitor_Flag ******************************************************************************
+//
+// <Tokenize Monitor_Flag MONITOR >
+//
+const struct DataItem_t cMonitor_Flag[] =  {
+    { 0x00000000,           "MONITOR_FLAG_NONE",                                "---" }, 
+    { 0x00000001,           "MONITOR_FLAG_VISIBLE",                             "FlagVisible" }, 
+    { 0x00000002,           "MONITOR_FLAG_PRIMARY",                             "FlagPrimary" }, 
+    { 0x00000004,           "MONITOR_FLAG_SECONDARY",                           "FlagSecondary" }, 
+    { 0x10000000,           "MONITOR_FLAG_FINALIZED",                           "FlagFinalized" }, 
+    { 0 }
+};
+
+
+// *** cCtrl_Ev ***********************************************************************************
+//
+// <Tokenize Ctrl_Ev>
+//
+const struct DataItem_t cCtrl_Ev[] =  {
+    { 0x00,                 "CTRL_EV_NONE",                                     "---" }, 
+    { 0x01,                 "CTRL_EV_CHANGED",                                  "Changed" }, 
+    { 0x02,                 "CTRL_EV_CLICKED",                                  "Clicked" }, 
+    { 0x03,                 "CTRL_EV_PRESSED",                                  "Pressed" }, 
+    { 0x04,                 "CTRL_EV_RELEASED",                                 "Released" }, 
+    { 0x05,                 "CTRL_EV_CLOSED",                                   "Closed" }, 
+    { 0 }
+};
+
+
+// *** cCtrl_Attr *********************************************************************************
+//
+// <Tokenize Ctrl_Attr>
+//
+const struct DataItem_t cCtrl_Attr[] =  {
+    { 0x00000000,           "CTRL_ATTR_NONE",                                   "---" }, 
+    { 0x00000001,           "CTRL_ATTR_ENABLED",                                "Enabled" }, 
+    { 0x00000002,           "CTRL_ATTR_VISIBLE",                                "Visible" }, 
+    { 0x00000003,           "CTRL_ATTR_VISIBLE_ENABLED",                        "VisibleEnabled" }, 
+    { 0 }
+};
+
+
+// *** cCtrl_Type *********************************************************************************
+//
+// <Tokenize Ctrl_Type>
+//
+const struct DataItem_t cCtrl_Type[] =  {
+    { 0x00,                 "CTRL_TYPE_ROOT",                                   "Root" }, 
+    { 0x01,                 "CTRL_TYPE_PANEL",                                  "Panel" }, 
+    { 0x02,                 "CTRL_TYPE_DIALOG",                                 "Dialog" }, 
+    { 0x03,                 "CTRL_TYPE_SPINNER",                                "Spinner" }, 
+    { 0x04,                 "CTRL_TYPE_CHECK",                                  "Check" }, 
+    { 0x05,                 "CTRL_TYPE_IMAGE_BUTTON",                           "ImageButton" }, 
+    { 0x06,                 "CTRL_TYPE_COLOR_BUTTON",                           "ColorButton" }, 
+    { 0x07,                 "CTRL_TYPE_EDIT",                                   "Edit" }, 
+    { 0x08,                 "CTRL_TYPE_ANGLE",                                  "Angle" }, 
+    { 0x09,                 "CTRL_TYPE_SLIDER",                                 "Slider" }, 
+    { 0x0A,                 "CTRL_TYPE_TREE_LIST",                              "TreeList" }, 
+    { 0 }
+};
+
 
 // *** cWebcam_Type *******************************************************************************
 //
@@ -1757,4 +1819,4 @@ const struct DataItem_t cApp_Flags[] =  {
 };
 
 
-// 85 Groups - DataItems.c
+// 89 Groups - DataItems.c

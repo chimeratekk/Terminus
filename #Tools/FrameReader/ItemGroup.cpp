@@ -1,0 +1,317 @@
+// ************************************************************************************************
+//
+//	Copyright (C) 2021 - Syntactics
+//
+//	File:		ItemGroup.cpp
+//
+//	Author:		A. Jones
+//
+//	Date:		Dec 6/2021
+//
+//	Brief:		
+//
+//	Notes:		CToken class for Lexicon
+//
+// ************************************************************************************************
+
+// *** I N C L U D E S ****************************************************************************
+
+#include <Windows.h>
+
+extern "C" {
+	#include "Base.h"
+	#include "Strings.h"
+//	#include "StringsW.h"
+	#include "Utils.h"
+	#include "TRACE.h"
+};
+
+#include "ItemGroup.h"
+
+
+// *** S T A T I C S ******************************************************************************
+
+CItemGroup* CItemGroup::pAll = NULL;
+
+
+// ************************************************************************************************
+// ***                                       CItemGroup                                         ***
+// ************************************************************************************************
+
+// ************************************************************************************************
+//
+//	Function:	Constructor
+//
+//	Usage:		
+//
+//	Params:
+//
+//	Returns:
+//
+//	Notes:
+//
+// ************************************************************************************************
+//
+CItemGroup::CItemGroup(char* szExpression, char* szGroupName, char* szGroupMask, uint16_t u16Options)
+{
+	this->szExpression = NULL;
+	this->szGroupName = NULL;
+	this->szGroupMask = NULL;
+	this->pDataItems = NULL;
+	this->pNext = NULL;
+
+	if ((szExpression == NULL) || (szGroupName == NULL) || (szGroupMask == NULL))
+		return;
+
+	this->szExpression = StringMalloc(szExpression);
+	this->szGroupName = StringMalloc(szGroupName);
+	this->szGroupMask = StringMalloc(szGroupMask);
+	this->u16Options = u16Options;
+
+	// Link In
+	//
+	if (CItemGroup::pAll)
+		this->pNext = CItemGroup::pAll;
+	CItemGroup::pAll = this;
+}
+// CItemGroup()
+
+
+// ************************************************************************************************
+//
+//	Function:	Destructor
+//
+//	Usage:		
+//
+//	Params:
+//
+//	Returns:
+//
+//	Notes:
+//
+// ************************************************************************************************
+//
+CItemGroup::~CItemGroup()
+{
+	this->szExpression = StringFree(this->szExpression);
+	this->szGroupName = StringFree(this->szGroupName);
+	this->szGroupMask = StringFree(this->szGroupMask);
+}
+// ~ItemGroup()
+
+
+// ************************************************************************************************
+//
+//	Function:	ParseGroup
+//
+//	Usage:		
+//
+//	Params:
+//
+//	Returns:
+//
+//	Notes:		<Tokenize Bitmap_Behave Bitmap_Mask>
+//				<Tokenize Bitmap_Behave>"
+ //				<Tokenize Bitmap_Behave >"
+ //				<Tokenize Bitmap_Behave -masking>"
+//
+// ************************************************************************************************
+//
+BOOL CItemGroup::ParseGroup(char* szExpression, char* szGroupName, char* szGroupMask, uint16_t* pu16Options)
+{
+	char*	pS;
+	char	szTokenize[MAX_PATH];
+	char	szTemp[MAX_PATH];
+
+	if ((szExpression == NULL) || (szGroupName == NULL) || (szGroupMask == NULL) || (pu16Options == NULL))
+		return FALSE;
+
+	szGroupName[0] = 0;
+	szGroupMask[0] = 0;
+	*pu16Options = OPTION_MASK | OPTION_INVALID;
+
+	// Parse Expression "// <Tokenize/tBitmap_Behave [Bitmap_Mask] [Options]>"
+	//
+	StringCopy(szTemp, szExpression, MAX_PATH);
+	StringPrep(szTemp);
+
+	// <Tokenize ....>
+	//
+	pS = szTemp;
+	if (*pS == '/')
+		pS = StringNextDelimited(NULL, pS, ' ');
+	pS = StringNextDelimited(szTokenize, pS, '>');
+
+	// Parts
+	//
+	pS = StringNextDelimited(NULL, szTokenize, ' ');				// "<Tokenize" (Throw away)
+	while (*pS)
+	{
+		pS = StringNextDelimited(szTemp, pS, ' ');
+		if ((szTemp[0] == '+') || (szTemp[0] == '-'))
+		{
+			if (StringEquals(szTemp, "-camel") || StringEquals(szTemp, "-case"))
+				*pu16Options = *pu16Options & ~OPTION_CAMEL;
+			if (StringEquals(szTemp, "+camel") || StringEquals(szTemp, "+case"))
+				*pu16Options = *pu16Options | OPTION_CAMEL;
+			if (StringEquals(szTemp, "-masking") || StringEquals(szTemp, "-mask"))
+				*pu16Options = *pu16Options & ~OPTION_MASK;
+			if (StringEquals(szTemp, "+masking") || StringEquals(szTemp, "+mask"))
+				*pu16Options = *pu16Options | OPTION_MASK;
+			if (StringEquals(szTemp, "-invalid"))
+				*pu16Options = *pu16Options & ~OPTION_INVALID;
+			if (StringEquals(szTemp, "+invalid"))
+				*pu16Options = *pu16Options | OPTION_INVALID;
+		}
+		else if ((szGroupName[0] == 0) && (szTemp[0] != '+') && (szTemp[0] != '-'))
+		{
+			StringCopy(szGroupName, szTemp, MAX_PATH);
+		}
+		else if ((szGroupMask[0] == 0) && (szTemp[0] != '+') && (szTemp[0] != '-'))
+		{
+			StringCopy(szGroupMask, szTemp, MAX_PATH);
+		}		
+	}
+
+	if (szGroupName[0] != 'c')
+	{
+		StringCopy(szTemp, szGroupName, MAX_PATH);
+		StringCopy(szGroupName, "c", MAX_PATH);
+		StringCat(szGroupName, szTemp, MAX_PATH);
+	}
+
+	if (szGroupMask[0] == 0)
+		StringCopy(szGroupMask, szGroupName, MAX_PATH);
+
+	return TRUE;
+}
+// ParseGroup()
+
+
+// ************************************************************************************************
+//
+//	Function:	Find
+//
+//	Usage:		
+//
+//	Params:
+//
+//	Returns:
+//
+//	Notes:
+//
+// ************************************************************************************************
+//
+CItemGroup* CItemGroup::Find(char* szGroupName)
+{
+	CItemGroup* pGroup = CItemGroup::pAll;
+	while (pGroup && !StringEquals(pGroup->szGroupName, szGroupName))
+		pGroup = pGroup->pNext;
+
+	return pGroup;
+}
+// Find()
+
+
+// ************************************************************************************************
+//
+//	Function:	AddItem
+//
+//	Usage:		
+//
+//	Params:
+//
+//	Returns:
+//
+//	Notes:
+//
+// ************************************************************************************************
+//
+DataItemDEF* CItemGroup::AddItem(char* szValue, char* szToken)
+{
+	DataItemDEF*	pDataItem = NULL;
+	DataItemDEF*	pD = NULL;
+	uint16_t		u16Len;
+	char			szText[MAX_PATH];
+	char*			pS;
+
+	// Allocate
+	//
+	pDataItem = (DataItemDEF*)MallocMem(sizeof(DataItemDEF), TRUE);
+	if (pDataItem == NULL)
+		return NULL;
+
+	// Remove the Common Mask Name from front of Token (This may leave a leading _ in Text)
+	//
+	if (this->u16Options & OPTION_MASK)
+	{
+		u16Len = StringLength(this->szGroupMask);
+		pS = &szToken[u16Len];
+		if (*pS == '_')
+			++pS;
+		StringCopy(szText, pS, MAX_PATH);
+	}
+	else
+	{
+		StringCopy(szText, szToken, MAX_PATH);
+	}
+
+	// Convert Whitespace in Text to '_'
+	//
+	pS = szText;
+	while (*pS)
+	{
+		if (*pS == ASCII_SPACE)
+			*pS = '_';
+		++pS;
+	}
+
+	// Replace Standard Text Values
+	//
+	if (this->u16Options & OPTION_INVALID)
+	{
+		if (StringEquals(szText, "Invalid")
+			|| StringEquals(szText, "_Invalid")
+			|| StringEquals(szText, "_NA")
+			|| StringEquals(szText, "NA")
+			|| StringContains(szText, "_TBD")
+			|| StringEquals(szText, "TBD")
+			|| StringContains(szText, "_NONE")
+			|| StringContains(szText, "NONE")
+			|| StringContains(szText, "_RESERVED")
+			|| StringContains(szText, "RESERVED")
+			|| StringContains(szText, "_UNKNOWN")
+			|| StringContains(szText, "UNKNOWN"))
+			StringCopy(szText, "---", MAX_PATH);
+	}
+
+	// Apply CamelCase
+	//
+//	if (this->u16Options & OPTION_CAMEL)
+//		StringCamelCase(szText);
+
+	pDataItem->szValue = StringMalloc(szValue);
+	pDataItem->szToken = StringMalloc(szToken);
+	pDataItem->szText = StringMalloc(szText);
+	pDataItem->u64Value = StringParseU64(szToken);
+	pDataItem->dValue = StringParseDouble(szValue);
+
+	// Link	(At End)
+	//
+	if (pDataItems)
+	{
+		pD = pDataItems;
+		while (pD->pNext)
+			pD = pD->pNext;
+		pD->pNext = pDataItem;
+	}
+	else
+	{
+		pDataItems = pDataItem;
+	}
+	
+	return pDataItem;
+}
+// AddItem()
+
+// ItemGroup.cpp

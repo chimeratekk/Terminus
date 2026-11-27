@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  SDL3_ttf property sheet (import after SDL3.props). Gives:
+    - SDL3_ttf include path      (#include <SDL3_ttf/SDL_ttf.h>)
+    - SDL3_ttf.lib linked for the matching platform
+    - SDL3_ttf.dll copied next to the built .exe after each build
+-->
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup Label="UserMacros">
+    <SDL3_ttfDir>$(MSBuildThisFileDirectory)</SDL3_ttfDir>
+    <SDL3_ttfArch Condition="'$(Platform)'=='Win32'">x86</SDL3_ttfArch>
+    <SDL3_ttfArch Condition="'$(Platform)'=='x64'">x64</SDL3_ttfArch>
+    <SDL3_ttfArch Condition="'$(Platform)'=='ARM64'">arm64</SDL3_ttfArch>
+    <SDL3_ttfLibDir>$(SDL3_ttfDir)lib\$(SDL3_ttfArch)\</SDL3_ttfLibDir>
+  </PropertyGroup>
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <AdditionalIncludeDirectories>$(SDL3_ttfDir)include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ClCompile>
+    <Link>
+      <AdditionalLibraryDirectories>$(SDL3_ttfLibDir);%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalDependencies>SDL3_ttf.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+  </ItemDefinitionGroup>
+  <Target Name="CopySDL3_ttfRuntime" AfterTargets="Build" Condition="'$(SDL3_ttfArch)'!=''">
+    <Copy SourceFiles="$(SDL3_ttfLibDir)SDL3_ttf.dll" DestinationFolder="$(OutDir)" SkipUnchangedFiles="true" />
+  </Target>
+</Project>

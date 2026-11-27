@@ -7,25 +7,25 @@ Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "Terminus", "Terminus.vcxpro
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug GDI|x64 = Debug GDI|x64
 		Debug|x64 = Debug|x64
-		Debug|x86 = Debug|x86
+		Release GDI|x64 = Release GDI|x64
 		Release|x64 = Release|x64
-		Release|x86 = Release|x86
 	EndGlobalSection
 	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{4D4F70FD-E7D7-446E-ADBA-9B1E4F9AD4BA}.Debug GDI|x64.ActiveCfg = Debug GDI|x64
+		{4D4F70FD-E7D7-446E-ADBA-9B1E4F9AD4BA}.Debug GDI|x64.Build.0 = Debug GDI|x64
+		{4D4F70FD-E7D7-446E-ADBA-9B1E4F9AD4BA}.Release GDI|x64.ActiveCfg = Release GDI|x64
+		{4D4F70FD-E7D7-446E-ADBA-9B1E4F9AD4BA}.Release GDI|x64.Build.0 = Release GDI|x64
 		{4D4F70FD-E7D7-446E-ADBA-9B1E4F9AD4BA}.Debug|x64.ActiveCfg = Debug|x64
 		{4D4F70FD-E7D7-446E-ADBA-9B1E4F9AD4BA}.Debug|x64.Build.0 = Debug|x64
-		{4D4F70FD-E7D7-446E-ADBA-9B1E4F9AD4BA}.Debug|x86.ActiveCfg = Debug|x64
-		{4D4F70FD-E7D7-446E-ADBA-9B1E4F9AD4BA}.Debug|x86.Build.0 = Debug|x64
 		{4D4F70FD-E7D7-446E-ADBA-9B1E4F9AD4BA}.Release|x64.ActiveCfg = Release|x64
 		{4D4F70FD-E7D7-446E-ADBA-9B1E4F9AD4BA}.Release|x64.Build.0 = Release|x64
-		{4D4F70FD-E7D7-446E-ADBA-9B1E4F9AD4BA}.Release|x86.ActiveCfg = Release|x64
-		{4D4F70FD-E7D7-446E-ADBA-9B1E4F9AD4BA}.Release|x86.Build.0 = Release|x64
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
-		SolutionGuid = {38754A1F-1DBD-4B8A-ADC6-A10D2A09C4E5}
+		SolutionGuid = {F323085B-77E4-4A63-8060-5659C7FC774B}
 	EndGlobalSection
 EndGlobal

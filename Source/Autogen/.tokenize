@@ -1,4 +1,4 @@
-SourceFolders	= "../../Rival/_Kernel;../../Rival/_Modules;../../Rival/_UI;../../Rival/_Windows;../../StrongBox/_Ctrls;../../StrongBox/Source"
+SourceFolders	= "../../Rival/_Kernel;../../Rival/_Modules;../../Rival/_UI;../../Rival/_Windows;../../Rival/_Ctrls;../Source"
 SourceExts		= "h;hpp"
 IgnoreFolders	= "_Autogen;_Tools;#Tools"
 IgnoreFiles		= "version.h;tokens.c;tokens.h;TokenList.c;TokenList.h;DataItems.c;DataItems.h"

@@ -4,7 +4,7 @@
 //
 //  File:        DataItems.h
 //
-//  Created:     11/27/2026 08:09:14
+//  Created:     11/27/2026 08:22:24
 //
 // Purpose:      Provides DataItem Lists.
 //
@@ -17,6 +17,10 @@
 
 // *** cDataItems *********************************************************************************
 
+extern const struct DataItem_t   cMonitor_Flag[];
+extern const struct DataItem_t   cCtrl_Ev[];
+extern const struct DataItem_t   cCtrl_Attr[];
+extern const struct DataItem_t   cCtrl_Type[];
 extern const struct DataItem_t   cWebcam_Type[];
 extern const struct DataItem_t   cUART_Option[];
 extern const struct DataItem_t   cSOK_Flag[];
@@ -103,4 +107,4 @@ extern const struct DataItem_t   cKey[];
 extern const struct DataItem_t   cRM[];
 extern const struct DataItem_t   cApp_Flags[];
 
-// 85 Groups - DataItems.h
+// 89 Groups - DataItems.h

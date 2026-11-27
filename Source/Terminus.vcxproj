@@ -1,0 +1,341 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="..\..\Rival\_Kernel\Application.c" />
+    <ClCompile Include="..\..\Rival\_Kernel\Bucket.c" />
+    <ClCompile Include="..\..\Rival\_Kernel\Buff.c" />
+    <ClCompile Include="..\..\Rival\_Kernel\CalTable.c" />
+    <ClCompile Include="..\..\Rival\_Kernel\CRC.c" />
+    <ClCompile Include="..\..\Rival\_Kernel\Data.c" />
+    <ClCompile Include="..\..\Rival\_Kernel\DataItem.c" />
+    <ClCompile Include="..\..\Rival\_Kernel\Define.c" />
+    <ClCompile Include="..\..\Rival\_Kernel\Filter.c" />
+    <ClCompile Include="..\..\Rival\_Kernel\Geo.c" />
+    <ClCompile Include="..\..\Rival\_Kernel\Log.c" />
+    <ClCompile Include="..\..\Rival\_Kernel\Module.c" />
+    <ClCompile Include="..\..\Rival\_Kernel\Owner.c" />
+    <ClCompile Include="..\..\Rival\_Kernel\Port.c" />
+    <ClCompile Include="..\..\Rival\_Kernel\Resolutions.c" />
+    <ClCompile Include="..\..\Rival\_Kernel\Scheduler.c" />
+    <ClCompile Include="..\..\Rival\_Kernel\Shell.c" />
+    <ClCompile Include="..\..\Rival\_Kernel\SilentFail.c" />
+    <ClCompile Include="..\..\Rival\_Kernel\SLIP.c" />
+    <ClCompile Include="..\..\Rival\_Kernel\SPrintf.c" />
+    <ClCompile Include="..\..\Rival\_Kernel\StringList.c" />
+    <ClCompile Include="..\..\Rival\_Kernel\Strings.c" />
+    <ClCompile Include="..\..\Rival\_Kernel\Sunrise.c" />
+    <ClCompile Include="..\..\Rival\_Kernel\Task.c" />
+    <ClCompile Include="..\..\Rival\_Kernel\Tokens.c" />
+    <ClCompile Include="..\..\Rival\_Kernel\Utils.c" />
+    <ClCompile Include="..\..\Rival\_Kernel\UtilVideo.c" />
+    <ClCompile Include="..\..\Rival\_Kernel\UTM.c" />
+    <ClCompile Include="..\..\Rival\_Modules\M_SYS.c" />
+    <ClCompile Include="..\..\Rival\_UI\ttf.cpp" />
+    <ClCompile Include="..\..\Rival\_UI\UI.cpp" />
+    <ClCompile Include="..\..\Rival\_UI\UI_Brush.cpp" />
+    <ClCompile Include="..\..\Rival\_UI\UI_Color.cpp" />
+    <ClCompile Include="..\..\Rival\_UI\UI_Draw.cpp" />
+    <ClCompile Include="..\..\Rival\_UI\UI_Font.cpp" />
+    <ClCompile Include="..\..\Rival\_UI\UI_Pen.cpp" />
+    <ClCompile Include="..\..\Rival\_UI\UI_Point.cpp" />
+    <ClCompile Include="..\..\Rival\_UI\UI_Rect.cpp" />
+    <ClCompile Include="..\..\Rival\_UI\UI_Resource.cpp" />
+    <ClCompile Include="..\..\Rival\_UI\UI_Surface.cpp" />
+    <ClCompile Include="..\..\Rival\_UI\UI_Text.cpp" />
+    <ClCompile Include="..\..\Rival\_UI\UseGdiPlus.cpp" />
+    <ClCompile Include="..\..\Rival\_Windows\C\File.c" />
+    <ClCompile Include="..\..\Rival\_Windows\C\Mutex.c" />
+    <ClCompile Include="..\..\Rival\_Windows\C\SOK.c" />
+    <ClCompile Include="..\..\Rival\_Windows\C\StringsW.c" />
+    <ClCompile Include="..\..\Rival\_Windows\C\Thread.c" />
+    <ClCompile Include="..\..\Rival\_Windows\C\Trace.c" />
+    <ClCompile Include="..\..\Rival\_Windows\C\UART.c" />
+    <ClCompile Include="..\..\Rival\_Windows\C\UtilTChar.c" />
+    <ClCompile Include="..\..\Rival\_Windows\C++\Process.cpp" />
+    <ClCompile Include="..\..\Rival\_Windows\C++\Registry.cpp" />
+    <ClCompile Include="..\..\Rival\_Windows\C++\UtilGUI.cpp" />
+    <ClCompile Include="..\..\Rival\_Windows\C++\UtilWin.cpp" />
+    <ClCompile Include="..\..\Rival\_Windows\C++\XML.cpp" />
+    <ClCompile Include="..\..\Rival\_Windows\Zip\unzip.cpp" />
+    <ClCompile Include="..\..\Rival\_Windows\Zip\zip.cpp" />
+    <ClCompile Include="Autogen\DataItems.c" />
+    <ClCompile Include="Autogen\TokenList.c" />
+    <ClCompile Include="Autogen\version.c" />
+    <ClCompile Include="Board.c" />
+    <ClCompile Include="Ctrl.cpp" />
+    <ClCompile Include="Device.c" />
+    <ClCompile Include="Monitor.cpp" />
+    <ClCompile Include="Panel.cpp" />
+    <ClCompile Include="PanelView.cpp" />
+    <ClCompile Include="Project.cpp" />
+    <ClCompile Include="Session.cpp" />
+    <ClCompile Include="stdafx.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="..\..\Rival\_Kernel\Application.h" />
+    <ClInclude Include="..\..\Rival\_Kernel\App_Types.h" />
+    <ClInclude Include="..\..\Rival\_Kernel\Base.h" />
+    <ClInclude Include="..\..\Rival\_Kernel\Base_Types.h" />
+    <ClInclude Include="..\..\Rival\_Kernel\Bucket.h" />
+    <ClInclude Include="..\..\Rival\_Kernel\Buff.h" />
+    <ClInclude Include="..\..\Rival\_Kernel\CalTable.h" />
+    <ClInclude Include="..\..\Rival\_Kernel\CRC.h" />
+    <ClInclude Include="..\..\Rival\_Kernel\Data.h" />
+    <ClInclude Include="..\..\Rival\_Kernel\DataItem.h" />
+    <ClInclude Include="..\..\Rival\_Kernel\Define.h" />
+    <ClInclude Include="..\..\Rival\_Kernel\Defines.h" />
+    <ClInclude Include="..\..\Rival\_Kernel\Filter.h" />
+    <ClInclude Include="..\..\Rival\_Kernel\Formats.h" />
+    <ClInclude Include="..\..\Rival\_Kernel\Geo.h" />
+    <ClInclude Include="..\..\Rival\_Kernel\Log.h" />
+    <ClInclude Include="..\..\Rival\_Kernel\Module.h" />
+    <ClInclude Include="..\..\Rival\_Kernel\Owner.h" />
+    <ClInclude Include="..\..\Rival\_Kernel\Port.h" />
+    <ClInclude Include="..\..\Rival\_Kernel\Resolutions.h" />
+    <ClInclude Include="..\..\Rival\_Kernel\Scheduler.h" />
+    <ClInclude Include="..\..\Rival\_Kernel\Scheduler_Types.h" />
+    <ClInclude Include="..\..\Rival\_Kernel\Shell.h" />
+    <ClInclude Include="..\..\Rival\_Kernel\Shell_Types.h" />
+    <ClInclude Include="..\..\Rival\_Kernel\SilentFail.h" />
+    <ClInclude Include="..\..\Rival\_Kernel\SLIP.h" />
+    <ClInclude Include="..\..\Rival\_Kernel\SPrintf.h" />
+    <ClInclude Include="..\..\Rival\_Kernel\StringList.h" />
+    <ClInclude Include="..\..\Rival\_Kernel\Strings.h" />
+    <ClInclude Include="..\..\Rival\_Kernel\Sunrise.h" />
+    <ClInclude Include="..\..\Rival\_Kernel\Task.h" />
+    <ClInclude Include="..\..\Rival\_Kernel\Tokens.h" />
+    <ClInclude Include="..\..\Rival\_Kernel\Utils.h" />
+    <ClInclude Include="..\..\Rival\_Kernel\UtilVideo.h" />
+    <ClInclude Include="..\..\Rival\_Kernel\UTM.h" />
+    <ClInclude Include="..\..\Rival\_Modules\M_SYS.h" />
+    <ClInclude Include="..\..\Rival\_Modules\M_SYS_Types.h" />
+    <ClInclude Include="..\..\Rival\_UI\ttf.hpp" />
+    <ClInclude Include="..\..\Rival\_UI\UI.hpp" />
+    <ClInclude Include="..\..\Rival\_UI\UI_Brush.hpp" />
+    <ClInclude Include="..\..\Rival\_UI\UI_Color.hpp" />
+    <ClInclude Include="..\..\Rival\_UI\UI_Draw.hpp" />
+    <ClInclude Include="..\..\Rival\_UI\UI_Font.hpp" />
+    <ClInclude Include="..\..\Rival\_UI\UI_Pen.hpp" />
+    <ClInclude Include="..\..\Rival\_UI\UI_Point.hpp" />
+    <ClInclude Include="..\..\Rival\_UI\UI_Rect.hpp" />
+    <ClInclude Include="..\..\Rival\_UI\UI_Resource.hpp" />
+    <ClInclude Include="..\..\Rival\_UI\UI_Surface.hpp" />
+    <ClInclude Include="..\..\Rival\_UI\UI_Text.hpp" />
+    <ClInclude Include="..\..\Rival\_UI\UseGdiPlus.hpp" />
+    <ClInclude Include="..\..\Rival\_Windows\C\File.h" />
+    <ClInclude Include="..\..\Rival\_Windows\C\Mutex.h" />
+    <ClInclude Include="..\..\Rival\_Windows\C\SOK.h" />
+    <ClInclude Include="..\..\Rival\_Windows\C\StringsW.h" />
+    <ClInclude Include="..\..\Rival\_Windows\C\Thread.h" />
+    <ClInclude Include="..\..\Rival\_Windows\C\Trace.h" />
+    <ClInclude Include="..\..\Rival\_Windows\C\UART.h" />
+    <ClInclude Include="..\..\Rival\_Windows\C\UtilTChar.h" />
+    <ClInclude Include="..\..\Rival\_Windows\C++\Process.hpp" />
+    <ClInclude Include="..\..\Rival\_Windows\C++\Registry.hpp" />
+    <ClInclude Include="..\..\Rival\_Windows\C++\UtilGUI.hpp" />
+    <ClInclude Include="..\..\Rival\_Windows\C++\UtilWin.hpp" />
+    <ClInclude Include="..\..\Rival\_Windows\C++\XML.hpp" />
+    <ClInclude Include="..\..\Rival\_Windows\Zip\unzip.hpp" />
+    <ClInclude Include="..\..\Rival\_Windows\Zip\zip.hpp" />
+    <ClInclude Include="Autogen\DataItems.h" />
+    <ClInclude Include="Autogen\TokenList.h" />
+    <ClInclude Include="Autogen\Version.h" />
+    <ClInclude Include="Board.h" />
+    <ClInclude Include="Ctrl.hpp" />
+    <ClInclude Include="Device.h" />
+    <ClInclude Include="Monitor.hpp" />
+    <ClInclude Include="Panel.hpp" />
+    <ClInclude Include="PanelView.hpp" />
+    <ClInclude Include="Project.hpp" />
+    <ClInclude Include="resource.h" />
+    <ClInclude Include="Session.hpp" />
+    <ClInclude Include="stdafx.h" />
+    <ClInclude Include="targetver.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="..\#Resources\16x16.psd" />
+    <None Include="..\#Resources\32x32.psd" />
+    <None Include="Autogen\.tokenize" />
+    <None Include="Autogen\.version" />
+  </ItemGroup>
+  <ItemGroup>
+    <Text Include="Autogen\branch.txt" />
+    <Text Include="Autogen\commit.txt" />
+  </ItemGroup>
+  <ItemGroup>
+    <Font Include="..\_Resources\Fonts\CascadiaCode.ttf" />
+    <Font Include="..\_Resources\Fonts\CascadiaMono.ttf" />
+    <Font Include="..\_Resources\Fonts\Steamwreck-07pd.ttf" />
+    <Font Include="..\_Resources\Fonts\SteamwreckBold-e3Xp.ttf" />
+  </ItemGroup>
+  <ItemGroup>
+    <ResourceCompile Include="Terminus.rc" />
+  </ItemGroup>
+  <ItemGroup>
+    <Image Include="..\_Resources\16x16.ico" />
+    <Image Include="..\_Resources\16x16.png" />
+    <Image Include="..\_Resources\32x32.ico" />
+    <Image Include="..\_Resources\32x32.png" />
+    <Image Include="project.ico" />
+    <Image Include="small.ico" />
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <VCProjectVersion>16.0</VCProjectVersion>
+    <Keyword>Win32Proj</Keyword>
+    <ProjectGuid>{4D4F70FD-E7D7-446E-ADBA-9B1E4F9AD4BA}</ProjectGuid>
+    <RootNamespace>Terminus</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+    <ProjectName>Terminus</ProjectName>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v145</PlatformToolset>
+    <WholeProgramOptimization>false</WholeProgramOptimization>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Label="Configuration" Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <PlatformToolset>v145</PlatformToolset>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings">
+  </ImportGroup>
+  <ImportGroup Label="Shared">
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <OutDir>..\_Bin\</OutDir>
+    <LinkIncremental>true</LinkIncremental>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <LinkIncremental>true</LinkIncremental>
+    <OutDir>..\_Bin\</OutDir>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>WIN32;_DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+    </ClCompile>
+    <Link>
+      <SubSystem>Console</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>WIN32;NDEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+    </ClCompile>
+    <Link>
+      <SubSystem>Console</SubSystem>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <OptimizeReferences>true</OptimizeReferences>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <ClCompile>
+      <WarningLevel>Level4</WarningLevel>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>WIN32;NDEBUG;_DEBUG;_WINDOWS;_CRT_SECURE_NO_WARNINGS;_WINSOCK_DEPRECATED_NO_WARNINGS;BUILD_TERMINUS;USE_KERNEL;USE_GDI_PLUS;USE_UI;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>Default</ConformanceMode>
+      <AdditionalIncludeDirectories>.;AutoGen;..\..\Rival\_Kernel;..\..\Rival\_Modules;..\..\Rival\_UI;..\_Ctrls;..\..\Rival\_Windows;..\..\Rival\_Windows\C;..\..\Rival\_Windows\C++;..\..\Rival\_Windows\Zip;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <RuntimeLibrary>MultiThreadedDebugDLL</RuntimeLibrary>
+      <DisableSpecificWarnings>4201;4244;4127</DisableSpecificWarnings>
+      <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <FunctionLevelLinking>false</FunctionLevelLinking>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <AdditionalLibraryDirectories>%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <DelayLoadDLLs>
+      </DelayLoadDLLs>
+      <AdditionalDependencies>%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+    <PreBuildEvent>
+      <Command>Autogen\tokenize.exe</Command>
+    </PreBuildEvent>
+    <PreBuildEvent>
+      <Message>Tokenizing...</Message>
+    </PreBuildEvent>
+    <PostBuildEvent>
+      <Command>
+      </Command>
+      <Message>Versioning...</Message>
+    </PostBuildEvent>
+    <Manifest>
+      <EnableDpiAwareness>true</EnableDpiAwareness>
+    </Manifest>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <ClCompile>
+      <WarningLevel>Level4</WarningLevel>
+      <FunctionLevelLinking>false</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>WIN32;NDEBUG;_WINDOWS;_CRT_SECURE_NO_WARNINGS;_WINSOCK_DEPRECATED_NO_WARNINGS;BUILD_TERMINUS;USE_KERNEL;USE_GDI_PLUS;USE_UI;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>Default</ConformanceMode>
+      <AdditionalIncludeDirectories>.;AutoGen;..\_Kernel;..\_Modules;..\_UI;..\_Ctrls;..\_Windows;..\_Windows\C;..\_Windows\C++;..\_Windows\Zip</AdditionalIncludeDirectories>
+      <Optimization>Disabled</Optimization>
+      <WholeProgramOptimization>false</WholeProgramOptimization>
+      <SupportJustMyCode>true</SupportJustMyCode>
+      <BasicRuntimeChecks>EnableFastChecks</BasicRuntimeChecks>
+      <DisableSpecificWarnings>4201;4244;4127</DisableSpecificWarnings>
+      <RuntimeLibrary>MultiThreadedDebugDLL</RuntimeLibrary>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>false</GenerateDebugInformation>
+      <AdditionalLibraryDirectories>%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+    </Link>
+    <PreBuildEvent>
+      <Command>Autogen\Tokenize.exe</Command>
+      <Message>Tokenizing...</Message>
+    </PreBuildEvent>
+    <PostBuildEvent>
+      <Command>Autogen\Version.exe</Command>
+    </PostBuildEvent>
+    <PostBuildEvent>
+      <Message>Versioning...</Message>
+    </PostBuildEvent>
+    <Manifest>
+      <EnableDpiAwareness>true</EnableDpiAwareness>
+    </Manifest>
+  </ItemDefinitionGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets">
+  </ImportGroup>
+</Project>

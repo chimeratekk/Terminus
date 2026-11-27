@@ -1,0 +1,563 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="Resource Files">
+      <UniqueIdentifier>{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}</UniqueIdentifier>
+      <Extensions>rc;ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe;resx;tiff;tif;png;wav;mfcribbon-ms</Extensions>
+    </Filter>
+    <Filter Include="_Kernel">
+      <UniqueIdentifier>{9c79cd5e-c0d4-4917-95a2-7eca1410d542}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="_Modules">
+      <UniqueIdentifier>{5e3a55ec-7b55-4331-bf91-94ca3b80d670}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="_UI">
+      <UniqueIdentifier>{89246acd-2b23-41a4-aaeb-05f5b8030005}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="_Windows">
+      <UniqueIdentifier>{9c22f483-35f2-4172-9c2e-a5fed81d28b3}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="_Windows\C">
+      <UniqueIdentifier>{a019cd63-b8ac-4102-9110-60a7a370caed}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="_Windows\C++">
+      <UniqueIdentifier>{227736c6-c5b5-4d38-8371-2ec0096ca7a5}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="_Windows\Zip">
+      <UniqueIdentifier>{ca9e78cc-3bb5-410a-bf2d-c1b00e522d75}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="_Resources">
+      <UniqueIdentifier>{437ccec1-2032-4acc-8753-ba6a984b45c6}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="_Resources\Fonts">
+      <UniqueIdentifier>{d1f408cd-1428-452b-b1d8-add635f6511a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="#Resources">
+      <UniqueIdentifier>{22114739-967d-4ccb-b782-137063427279}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files">
+      <UniqueIdentifier>{31070072-9207-4ada-8f69-03e6ac0449f6}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\Autogen">
+      <UniqueIdentifier>{b273eedb-32a0-44cc-8b5f-4e2c2d476dbf}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="_Config">
+      <UniqueIdentifier>{b8f4fbf0-16bb-410a-8a96-de2e0e5f6129}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="_Windows\Yocto">
+      <UniqueIdentifier>{0c6d7545-07bb-45e5-b80c-9947f259ec90}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="_Windows\Yocto\Yapi">
+      <UniqueIdentifier>{b9e250b0-3220-4f5d-86b9-200bd1d2fee3}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="Board.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Device.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="stdafx.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="PanelView.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\Rival\_Kernel\Application.c">
+      <Filter>_Kernel</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\Rival\_Kernel\Bucket.c">
+      <Filter>_Kernel</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\Rival\_Kernel\Buff.c">
+      <Filter>_Kernel</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\Rival\_Kernel\CalTable.c">
+      <Filter>_Kernel</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\Rival\_Kernel\CRC.c">
+      <Filter>_Kernel</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\Rival\_Kernel\Data.c">
+      <Filter>_Kernel</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\Rival\_Kernel\DataItem.c">
+      <Filter>_Kernel</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\Rival\_Kernel\Define.c">
+      <Filter>_Kernel</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\Rival\_Kernel\Filter.c">
+      <Filter>_Kernel</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\Rival\_Kernel\Geo.c">
+      <Filter>_Kernel</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\Rival\_Kernel\Log.c">
+      <Filter>_Kernel</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\Rival\_Kernel\Module.c">
+      <Filter>_Kernel</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\Rival\_Kernel\Owner.c">
+      <Filter>_Kernel</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\Rival\_Kernel\Port.c">
+      <Filter>_Kernel</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\Rival\_Kernel\Resolutions.c">
+      <Filter>_Kernel</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\Rival\_Kernel\Scheduler.c">
+      <Filter>_Kernel</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\Rival\_Kernel\Shell.c">
+      <Filter>_Kernel</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\Rival\_Kernel\SilentFail.c">
+      <Filter>_Kernel</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\Rival\_Kernel\SLIP.c">
+      <Filter>_Kernel</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\Rival\_Kernel\SPrintf.c">
+      <Filter>_Kernel</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\Rival\_Kernel\StringList.c">
+      <Filter>_Kernel</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\Rival\_Kernel\Strings.c">
+      <Filter>_Kernel</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\Rival\_Kernel\Sunrise.c">
+      <Filter>_Kernel</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\Rival\_Kernel\Task.c">
+      <Filter>_Kernel</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\Rival\_Kernel\Tokens.c">
+      <Filter>_Kernel</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\Rival\_Kernel\Utils.c">
+      <Filter>_Kernel</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\Rival\_Kernel\UtilVideo.c">
+      <Filter>_Kernel</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\Rival\_Kernel\UTM.c">
+      <Filter>_Kernel</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\Rival\_Modules\M_SYS.c">
+      <Filter>_Modules</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\Rival\_UI\ttf.cpp">
+      <Filter>_UI</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\Rival\_UI\UI.cpp">
+      <Filter>_UI</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\Rival\_UI\UI_Brush.cpp">
+      <Filter>_UI</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\Rival\_UI\UI_Color.cpp">
+      <Filter>_UI</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\Rival\_UI\UI_Draw.cpp">
+      <Filter>_UI</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\Rival\_UI\UI_Font.cpp">
+      <Filter>_UI</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\Rival\_UI\UI_Pen.cpp">
+      <Filter>_UI</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\Rival\_UI\UI_Point.cpp">
+      <Filter>_UI</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\Rival\_UI\UI_Rect.cpp">
+      <Filter>_UI</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\Rival\_UI\UI_Resource.cpp">
+      <Filter>_UI</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\Rival\_UI\UI_Surface.cpp">
+      <Filter>_UI</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\Rival\_UI\UI_Text.cpp">
+      <Filter>_UI</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\Rival\_UI\UseGdiPlus.cpp">
+      <Filter>_UI</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\Rival\_Windows\C\File.c">
+      <Filter>_Windows\C</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\Rival\_Windows\C\Mutex.c">
+      <Filter>_Windows\C</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\Rival\_Windows\C\StringsW.c">
+      <Filter>_Windows\C</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\Rival\_Windows\C\Thread.c">
+      <Filter>_Windows\C</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\Rival\_Windows\C\Trace.c">
+      <Filter>_Windows\C</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\Rival\_Windows\C\UtilTChar.c">
+      <Filter>_Windows\C</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\Rival\_Windows\C++\Process.cpp">
+      <Filter>_Windows\C++</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\Rival\_Windows\C++\Registry.cpp">
+      <Filter>_Windows\C++</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\Rival\_Windows\Zip\unzip.cpp">
+      <Filter>_Windows\Zip</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\Rival\_Windows\Zip\zip.cpp">
+      <Filter>_Windows\Zip</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\Rival\_Windows\C++\UtilGUI.cpp">
+      <Filter>_Windows\C++</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\Rival\_Windows\C++\UtilWin.cpp">
+      <Filter>_Windows\C++</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\Rival\_Windows\C++\XML.cpp">
+      <Filter>_Windows\C++</Filter>
+    </ClCompile>
+    <ClCompile Include="Autogen\DataItems.c">
+      <Filter>Source Files\Autogen</Filter>
+    </ClCompile>
+    <ClCompile Include="Autogen\TokenList.c">
+      <Filter>Source Files\Autogen</Filter>
+    </ClCompile>
+    <ClCompile Include="Autogen\version.c">
+      <Filter>Source Files\Autogen</Filter>
+    </ClCompile>
+    <ClCompile Include="Project.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Ctrl.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Monitor.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Panel.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Session.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\Rival\_Windows\C\SOK.c">
+      <Filter>_Windows\C</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\Rival\_Windows\C\UART.c">
+      <Filter>_Windows\C</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="Board.h">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="Device.h">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="resource.h">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="stdafx.h">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="targetver.h">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="PanelView.hpp">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Rival\_Kernel\Application.h">
+      <Filter>_Kernel</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Rival\_Kernel\Base.h">
+      <Filter>_Kernel</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Rival\_Kernel\Base_Types.h">
+      <Filter>_Kernel</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Rival\_Kernel\Bucket.h">
+      <Filter>_Kernel</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Rival\_Kernel\Buff.h">
+      <Filter>_Kernel</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Rival\_Kernel\CalTable.h">
+      <Filter>_Kernel</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Rival\_Kernel\CRC.h">
+      <Filter>_Kernel</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Rival\_Kernel\Data.h">
+      <Filter>_Kernel</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Rival\_Kernel\DataItem.h">
+      <Filter>_Kernel</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Rival\_Kernel\Define.h">
+      <Filter>_Kernel</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Rival\_Kernel\Defines.h">
+      <Filter>_Kernel</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Rival\_Kernel\Filter.h">
+      <Filter>_Kernel</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Rival\_Kernel\Formats.h">
+      <Filter>_Kernel</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Rival\_Kernel\Geo.h">
+      <Filter>_Kernel</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Rival\_Kernel\Log.h">
+      <Filter>_Kernel</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Rival\_Kernel\Module.h">
+      <Filter>_Kernel</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Rival\_Kernel\Owner.h">
+      <Filter>_Kernel</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Rival\_Kernel\Port.h">
+      <Filter>_Kernel</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Rival\_Kernel\Resolutions.h">
+      <Filter>_Kernel</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Rival\_Kernel\Scheduler.h">
+      <Filter>_Kernel</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Rival\_Kernel\Scheduler_Types.h">
+      <Filter>_Kernel</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Rival\_Kernel\Shell.h">
+      <Filter>_Kernel</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Rival\_Kernel\Shell_Types.h">
+      <Filter>_Kernel</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Rival\_Kernel\SilentFail.h">
+      <Filter>_Kernel</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Rival\_Kernel\SLIP.h">
+      <Filter>_Kernel</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Rival\_Kernel\SPrintf.h">
+      <Filter>_Kernel</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Rival\_Kernel\StringList.h">
+      <Filter>_Kernel</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Rival\_Kernel\Strings.h">
+      <Filter>_Kernel</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Rival\_Kernel\Sunrise.h">
+      <Filter>_Kernel</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Rival\_Kernel\Task.h">
+      <Filter>_Kernel</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Rival\_Kernel\Tokens.h">
+      <Filter>_Kernel</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Rival\_Kernel\Utils.h">
+      <Filter>_Kernel</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Rival\_Kernel\UtilVideo.h">
+      <Filter>_Kernel</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Rival\_Kernel\UTM.h">
+      <Filter>_Kernel</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Rival\_Modules\M_SYS.h">
+      <Filter>_Modules</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Rival\_Modules\M_SYS_Types.h">
+      <Filter>_Modules</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Rival\_UI\ttf.hpp">
+      <Filter>_UI</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Rival\_UI\UI.hpp">
+      <Filter>_UI</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Rival\_UI\UI_Brush.hpp">
+      <Filter>_UI</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Rival\_UI\UI_Color.hpp">
+      <Filter>_UI</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Rival\_UI\UI_Draw.hpp">
+      <Filter>_UI</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Rival\_UI\UI_Font.hpp">
+      <Filter>_UI</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Rival\_UI\UI_Pen.hpp">
+      <Filter>_UI</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Rival\_UI\UI_Point.hpp">
+      <Filter>_UI</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Rival\_UI\UI_Rect.hpp">
+      <Filter>_UI</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Rival\_UI\UI_Resource.hpp">
+      <Filter>_UI</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Rival\_UI\UI_Surface.hpp">
+      <Filter>_UI</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Rival\_UI\UI_Text.hpp">
+      <Filter>_UI</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Rival\_UI\UseGdiPlus.hpp">
+      <Filter>_UI</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Rival\_Windows\C\File.h">
+      <Filter>_Windows\C</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Rival\_Windows\C\Mutex.h">
+      <Filter>_Windows\C</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Rival\_Windows\C\StringsW.h">
+      <Filter>_Windows\C</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Rival\_Windows\C\Thread.h">
+      <Filter>_Windows\C</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Rival\_Windows\C\Trace.h">
+      <Filter>_Windows\C</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Rival\_Windows\C\UtilTChar.h">
+      <Filter>_Windows\C</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Rival\_Windows\C++\Process.hpp">
+      <Filter>_Windows\C++</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Rival\_Windows\C++\Registry.hpp">
+      <Filter>_Windows\C++</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Rival\_Windows\Zip\unzip.hpp">
+      <Filter>_Windows\Zip</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Rival\_Windows\Zip\zip.hpp">
+      <Filter>_Windows\Zip</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Rival\_Windows\C++\UtilGUI.hpp">
+      <Filter>_Windows\C++</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Rival\_Windows\C++\UtilWin.hpp">
+      <Filter>_Windows\C++</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Rival\_Windows\C++\XML.hpp">
+      <Filter>_Windows\C++</Filter>
+    </ClInclude>
+    <ClInclude Include="Autogen\DataItems.h">
+      <Filter>Source Files\Autogen</Filter>
+    </ClInclude>
+    <ClInclude Include="Autogen\TokenList.h">
+      <Filter>Source Files\Autogen</Filter>
+    </ClInclude>
+    <ClInclude Include="Autogen\Version.h">
+      <Filter>Source Files\Autogen</Filter>
+    </ClInclude>
+    <ClInclude Include="Project.hpp">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="Ctrl.hpp">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="Monitor.hpp">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="Panel.hpp">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Rival\_Kernel\App_Types.h">
+      <Filter>_Kernel</Filter>
+    </ClInclude>
+    <ClInclude Include="Session.hpp">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Rival\_Windows\C\SOK.h">
+      <Filter>_Windows\C</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Rival\_Windows\C\UART.h">
+      <Filter>_Windows\C</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Autogen\.tokenize">
+      <Filter>Source Files\Autogen</Filter>
+    </None>
+    <None Include="Autogen\.version">
+      <Filter>Source Files\Autogen</Filter>
+    </None>
+    <None Include="..\#Resources\16x16.psd">
+      <Filter>#Resources</Filter>
+    </None>
+    <None Include="..\#Resources\32x32.psd">
+      <Filter>#Resources</Filter>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <Text Include="Autogen\branch.txt">
+      <Filter>Source Files\Autogen</Filter>
+    </Text>
+    <Text Include="Autogen\commit.txt">
+      <Filter>Source Files\Autogen</Filter>
+    </Text>
+  </ItemGroup>
+  <ItemGroup>
+    <Font Include="..\_Resources\Fonts\Steamwreck-07pd.ttf">
+      <Filter>_Resources\Fonts</Filter>
+    </Font>
+    <Font Include="..\_Resources\Fonts\SteamwreckBold-e3Xp.ttf">
+      <Filter>_Resources\Fonts</Filter>
+    </Font>
+    <Font Include="..\_Resources\Fonts\CascadiaCode.ttf">
+      <Filter>_Resources\Fonts</Filter>
+    </Font>
+    <Font Include="..\_Resources\Fonts\CascadiaMono.ttf">
+      <Filter>_Resources\Fonts</Filter>
+    </Font>
+  </ItemGroup>
+  <ItemGroup>
+    <ResourceCompile Include="Terminus.rc">
+      <Filter>Resource Files</Filter>
+    </ResourceCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <Image Include="small.ico">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="..\_Resources\32x32.ico">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="..\_Resources\16x16.ico">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="..\_Resources\16x16.png">
+      <Filter>_Resources</Filter>
+    </Image>
+    <Image Include="..\_Resources\32x32.png">
+      <Filter>_Resources</Filter>
+    </Image>
+    <Image Include="project.ico">
+      <Filter>Resource Files</Filter>
+    </Image>
+  </ItemGroup>
+</Project>

@@ -1,0 +1,66 @@
+-------------------------------------------------------------------------------
+---                                  TODO                                   ---
+-------------------------------------------------------------------------------
+
+DONE	Collage Manager
+		drop a picture, Mouse wheel to rotate (skew) as we drag
+DONE	Crop image to de-clutter
+		Smart tiler, except for images picked up and moved by user
+DONE	AES Encryption - non Windows SDK dependant (never goes invalid)
+		Close on Minimize/Obscur/LostFocus
+DONE	BringToTop on Open
+DONE	Hide ~Boxes
+DONE	Single-Click in Browser BringToTop()
+DONE	Rotate 90
+DONE	Enter to close Crop
+		File Menu Options
+		About
+		Front door
+DONE	Watch on Lock screen
+DONE	Slideshow
+		Multi Select in Browser for Export
+DONE	EXIF Reader
+DONE	Display Photo's location in Google Earth
+DONE	Background Task for MetaData collection of Visible Browser Items
+		Tooltips
+DONE	Print Screen Grabber
+DONE	Cache to a hidden folder
+DONE	F5 to Refresh
+DONE	Import
+DONE	Export Media
+DONE	Export of whole box
+DONE	New Box
+DONE	Delete Media ^(-)
+DONE	Rename Media (Via Browse)
+done	Entire Website Manager
+		Scratch Pad
+DONE	Cannot Remove MOVs and DOCs (really?) (Actually it was that the tattoos weren't showing)
+DONE	When disturning (DeleteMedia) a box that involves a .box -> .~box, restore Creation time
+DONE	No longer get focus back after launching a Movie (Tile infinite)
+DONE	MOVs not tramp stamped
+DONE	Opening Media into View makes them available to paste into a new box
+DONE	JFIF Still Tattooed wrong
+DONE	MP3 Still Tattooed wrong
+DONE	ZIP Still Tattooed wrong
+DONE	EXE Still Tattooed wrong
+DONE	Remove dependancy on gStreamer we are not using it
+DONE	Detect URL in Text Clipboard
+DONE	Process all Boxes, find oldest Creation-Date and set Box to that
+DONE	Boxing Rules
+DONE	1:Replay.jpg		-> #PHC-0X.box
+DONE	2:replaypast.jpg	-> #PHC-0X.box
+DONE	3:x.jpg				-> #YYMMDD-HH.box
+DONE	Duplicates in Sites
+		Unlock Image Files - Use Open Stream to Load Image
+		Delete _Cache not working
+DONE	Animate Tray Icon with a Dot for Watch, URL, etc. (Remember to make the Application visible in the Notification area settings)
+DONE	Save URLs as soon as one is captured.
+DONE	If any Box fails Challenge, you can't show folders.
+DONE	PHC now using Camera ID as filename.
+DONE	Display name of Box somewhere
+DONE	Play open Media
+DONE	Save/Load Collages
+DONE	Title Bar
+DONE	Move Tile/Cascade to Title
+DONE	Move Odin/Rival to standalone library
+DONE	Enable/Disable Watch

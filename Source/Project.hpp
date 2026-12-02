@@ -26,7 +26,7 @@
 
 extern "C" {
 	#include "Base.h"
-	#include "Port.h"
+	#include "Port_c.h"
 	#include "Application.h"
 };
 
@@ -38,17 +38,22 @@ extern "C" {
 // Static Images
 //
 #define RES_NONE							(uint8_t)0		// Cast needed for ambiguous call on GetResource()
-#define RES_TOOLS							(uint8_t)1		// CCtrlSlider's art
-#define RES_SPINNER_01						(uint8_t)2		// CCtrlSpinner
+#define RES_TOOLS							(uint8_t)1		// 
+#define RES_SPINNER_01						(uint8_t)2		// Z
 #define RES_CHECK_01						(uint8_t)3		// CCtrlCheck
-#define RES_DIALOG_PROP						(uint8_t)4		// CDialog background
-#define RES_IMAGE_BUTTON_04					(uint8_t)5
+#define RES_IMAGE_BUTTON_04					(uint8_t)4
+#define RES_DIALOG_PROP						(uint8_t)5		// CDialog background
 #define RES_DIALOG_PROP_WIDE				(uint8_t)6		// 800x350 - wider, not as tall
-#define RES_COUNT							(uint8_t)7
+#define RES_DIALOG_SERIAL					(uint8_t)7		// Serial Connection Tab
+#define RES_DIALOG_ETHERNET					(uint8_t)8		// Ethernet Connection Tab
+#define RES_DIALOG_BLUETOOTH				(uint8_t)9		// Bluetooth Connection Tab
+#define RES_TITLEBAR						(uint8_t)10		// Title Bar
+#define RES_COUNT							(uint8_t)11
 
 // Panel Classes
 //
 #define PANEL_CLASS_VIEW					0x0000			// The main area (future: the Session's traffic)
+#define PANEL_CLASS_DIALOG_CONNECTIONS		0x0105			// Connections (add / delete / change)
 
 // Misc
 //
@@ -72,8 +77,7 @@ extern "C" {
 class CMonitor;
 class CCtrl;
 class CPanel;
-class CPanelView;
-class CSession;
+class CPanelCanvas;
 class CSurface;
 class CPen;
 class CBrush;
@@ -119,8 +123,8 @@ extern POINT								g_ptMouseDown;
 extern BOOL									g_bLMouseDown;
 extern BOOL									g_bRMouseDown;
 
-extern CPanelView*							g_pPanelView;		// The main area
-extern CSession*							g_pSession;			// The Ports being analysed
+extern CPanelCanvas*						g_pPanelCanvas;		// The main area
+extern class CDialogConnections*			g_pDialogConnections;	// Connections > (modal)
 
 extern RecentFile_t							g_tsRecentFiles[MAX_RECENT];
 
@@ -136,13 +140,13 @@ extern uint32_t								threadProcess(void* vpThread);
 
 extern BOOL									TM_FindMyResource(char* szDest, char* szResource);
 extern BOOL									Project_EditContextMenu(class CCtrl* pCtrl, POINT ptMonitor, BOOL bSelection);
+extern BOOL									Project_CanvasContextMenu(void);		// Process Thread: show CPanelCanvas::tsCtx's menu (main Thread)
 extern BOOL									TM_RequestFileBrowse(class CCtrlEdit* pEdit);
 extern BOOL									TM_RequestFolderBrowse(class CCtrlEdit* pEdit);
 extern BOOL									TM_UpdateRecentFilesMenu(void);
 extern BOOL									TM_AddRecentFile(const char* szSpec);
 extern BOOL									TM_RemoveRecentFile(const char* szSpec);
 extern BOOL									TM_RequestRecentMenu(void);
-
 
 #endif // _PROJECT_H_
 

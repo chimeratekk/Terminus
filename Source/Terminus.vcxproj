@@ -33,7 +33,7 @@
     <ClCompile Include="..\..\Rival\_Kernel\Log.c" />
     <ClCompile Include="..\..\Rival\_Kernel\Module.c" />
     <ClCompile Include="..\..\Rival\_Kernel\Owner.c" />
-    <ClCompile Include="..\..\Rival\_Kernel\Port.c" />
+    <ClCompile Include="..\..\Rival\_Kernel\Port_c.c" />
     <ClCompile Include="..\..\Rival\_Kernel\Resolutions.c" />
     <ClCompile Include="..\..\Rival\_Kernel\Scheduler.c" />
     <ClCompile Include="..\..\Rival\_Kernel\Shell.c" />
@@ -97,13 +97,25 @@
     <ClCompile Include="..\..\Rival\_Ctrls\CtrlImageButton.cpp" />
     <ClCompile Include="..\..\Rival\_Ctrls\CtrlSlider.cpp" />
     <ClCompile Include="..\..\Rival\_Ctrls\CtrlSpinner.cpp" />
+    <ClCompile Include="Buffer.cpp" />
     <ClCompile Include="Device.c" />
     <ClCompile Include="..\..\Rival\_Ctrls\Dialog.cpp" />
     <ClCompile Include="GE.cpp" />
     <ClCompile Include="..\..\Rival\_Ctrls\Monitor.cpp" />
     <ClCompile Include="..\..\Rival\_Ctrls\Panel.cpp" />
-    <ClCompile Include="Session.cpp" />
     <ClCompile Include="PanelView.cpp" />
+    <ClCompile Include="Port.cpp" />
+    <ClCompile Include="Telnet.cpp" />
+    <ClCompile Include="VT100.cpp" />
+    <ClCompile Include="Serial.cpp" />
+    <ClCompile Include="Socket.cpp" />
+    <ClCompile Include="Connection.cpp" />
+    <ClCompile Include="DialogConnections.cpp" />
+    <ClCompile Include="Session.cpp" />
+    <ClCompile Include="PanelCanvas.cpp" />
+    <ClCompile Include="PanelCanvasMenu.cpp" />
+    <ClCompile Include="Import.cpp" />
+    <ClCompile Include="Checksum.cpp" />
     <ClCompile Include="Project.cpp" />
     <ClCompile Include="stdafx.cpp" />
   </ItemGroup>
@@ -127,7 +139,7 @@
     <ClInclude Include="..\..\Rival\_Kernel\Log.h" />
     <ClInclude Include="..\..\Rival\_Kernel\Module.h" />
     <ClInclude Include="..\..\Rival\_Kernel\Owner.h" />
-    <ClInclude Include="..\..\Rival\_Kernel\Port.h" />
+    <ClInclude Include="..\..\Rival\_Kernel\Port_c.h" />
     <ClInclude Include="..\..\Rival\_Kernel\Resolutions.h" />
     <ClInclude Include="..\..\Rival\_Kernel\Scheduler.h" />
     <ClInclude Include="..\..\Rival\_Kernel\Scheduler_Types.h" />
@@ -192,13 +204,24 @@
     <ClInclude Include="..\..\Rival\_Ctrls\CtrlImageButton.hpp" />
     <ClInclude Include="..\..\Rival\_Ctrls\CtrlSlider.hpp" />
     <ClInclude Include="..\..\Rival\_Ctrls\CtrlSpinner.hpp" />
+    <ClInclude Include="Buffer.hpp" />
     <ClInclude Include="Device.h" />
     <ClInclude Include="..\..\Rival\_Ctrls\Dialog.hpp" />
     <ClInclude Include="GE.hpp" />
     <ClInclude Include="..\..\Rival\_Ctrls\Monitor.hpp" />
     <ClInclude Include="..\..\Rival\_Ctrls\Panel.hpp" />
-    <ClInclude Include="Session.hpp" />
     <ClInclude Include="PanelView.hpp" />
+    <ClInclude Include="Port.hpp" />
+    <ClInclude Include="Telnet.hpp" />
+    <ClInclude Include="VT100.hpp" />
+    <ClInclude Include="Serial.hpp" />
+    <ClInclude Include="Socket.hpp" />
+    <ClInclude Include="Connection.hpp" />
+    <ClInclude Include="DialogConnections.hpp" />
+    <ClInclude Include="Session.hpp" />
+    <ClInclude Include="PanelCanvas.hpp" />
+    <ClInclude Include="Import.hpp" />
+    <ClInclude Include="Checksum.hpp" />
     <ClInclude Include="Project.hpp" />
     <ClInclude Include="resource.h" />
     <ClInclude Include="stdafx.h" />
@@ -217,14 +240,24 @@
     <Font Include="..\_Resources\Fonts\CascadiaMono.ttf" />
   </ItemGroup>
   <ItemGroup>
+    <Image Include="..\#Resources\Icons\Terminus-16.ico" />
+    <Image Include="..\#Resources\Icons\Terminus-256.png" />
+    <Image Include="..\#Resources\Icons\Terminus-32.ico" />
+    <Image Include="..\#Resources\Icons\Terminus-64.ico" />
+    <Image Include="..\#Resources\Icons\Terminus.ico" />
     <Image Include="..\_Resources\Check-1x2-01.png" />
     <Image Include="..\_Resources\DialogProp-1x1-01.png" />
     <Image Include="..\_Resources\DialogProp-1x1-02.png" />
+    <Image Include="..\_Resources\DlgBluetooth-01.png" />
+    <Image Include="..\_Resources\DlgEthernet-01.png" />
+    <Image Include="..\_Resources\DlgSerial-01.png" />
     <Image Include="..\_Resources\ImageButton-1x3-04.png" />
     <Image Include="..\_Resources\Spinner-4x4-01.png" />
+    <Image Include="..\_Resources\TitleBar-1x1-01.png" />
     <Image Include="..\_Resources\Tools-4x20-01.png" />
     <Image Include="32x32.ico" />
     <Image Include="16x16.ico" />
+    <Image Include="icon1.ico" />
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="Terminus.rc" />

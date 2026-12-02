@@ -374,3 +374,6 @@ _Bin/*.ilk
 ~Output/
 ~*.nv
 *.nv
+
+# Scratch screenshots and mockups
+_Temp/

@@ -4,7 +4,7 @@
 //
 //  File:        TokenList.h
 //
-//  Created:     11/27/2026 08:22:24
+//  Created:     12/01/2026 13:23:09
 //
 // Purpose:     Provides Token Lists.
 //
@@ -15,7 +15,7 @@
 #include "Base.h"
 
 #define TOK_LIST_SIZE 24952 // Offset 24952
-#define TOK_LIST_CRC  2219263923 // CRC of Headers
+#define TOK_LIST_CRC  3741312656 // CRC of Headers
 
 extern const char cTokens[TOK_LIST_SIZE];
 extern const unsigned long cTokenMap[26];

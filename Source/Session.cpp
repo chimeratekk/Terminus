@@ -24,6 +24,9 @@
 // ***                                      CSession                                            ***
 // ************************************************************************************************
 
+CSession* CSession::pSessions = NULL;
+
+
 // ************************************************************************************************
 //
 //	Function:	Constructor
@@ -40,7 +43,20 @@
 //
 CSession::CSession()
 {
+	this->u32Flags = 0;
 	this->pPort = NULL;
+	this->szConnection[0] = 0;
+	this->pNext= NULL;
+
+	if (CSession::pSessions == NULL)
+		CSession::pSessions = this;
+	else
+	{
+		CSession* pS = CSession::pSessions;
+		while (pS->pNext)
+			pS = pS->pNext;
+		pS->pNext = this;
+	}
 }
 // CSession()
 
@@ -81,14 +97,16 @@ CSession::~CSession()
 //
 BOOL CSession::Open(void)
 {
-	// Open Worker Ports
-	//
-//	pPort = PORT_FindByLogicalName("SOK2:");
-//	PORT_Open(pPort);
-//	pPort = PORT_FindByLogicalName("COM1:");
-//	PORT_Open(pPort);
+	if (this->pPort)
+	{
+		if (this->pPort->Open())
+		{
+			this->u32Flags |= SESSION_FLAG_OPEN;
+			return TRUE;
+		}
+	}
 
-	return TRUE;
+	return FALSE;
 }
 // Open()
 

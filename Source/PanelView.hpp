@@ -1,38 +1,49 @@
 // ************************************************************************************************
 //
-//	Copyright (C) 2026 - Syntactics
+//	Copyright:  ChimeraTekk (Syntactics) @ 2023
 //
-//	File:		PanelView.hpp
+//	File:		PanelView.h
 //
 //	Author:		A. Jones
 //
-//	Date:		19 November, 2026
+//	Date:		24 Feb, 2023
 //
-//	Brief:		The main area - fills the window
+//	Brief:		
 //
-//	Notes:		Blank for now. It will show the Session's traffic.
+//	Notes:		
 //
 // ************************************************************************************************
 
-#pragma once
-
+#if !defined(PANELVIEW_H__INCLUDED_)
+#define PANELVIEW_H__INCLUDED_
 
 // *** I N C L U D E S ****************************************************************************
 
 extern "C" {
 	#include "Base.h"
+	#include "Scheduler_Types.h"
+	#include "M_SYS_Types.h"
 };
 
 #include "Panel.hpp"
 #include "UI.hpp"
+#include "Monitor.hpp"
+
+
+// *** D E F I N E S ******************************************************************************
+
 
 
 // ************************************************************************************************
-// ***                                       CPanelView                                         ***
+// ***                                     CPanelView                                           ***
 // ************************************************************************************************
 
 class CPanelView : public CPanel
 {
+public:		// Public Static Members
+
+	static CPanelView*		pInstance;
+
 public:		// Public Virtual Functions
 
 							CPanelView(CCtrl* pMyParent);
@@ -40,14 +51,25 @@ public:		// Public Virtual Functions
 
 public:		// Public Functions
 
+	BOOL					Open(void);
+	BOOL					Close(void);
+	
+	BOOL					HandleMouseLDown(POINT ptMonitor);
+	BOOL					HandleMouseLUp(POINT ptMonitor);
+	BOOL					HandleMouseRUp(POINT ptMonitor);
+	BOOL					HandleMouseLDoubleClick(POINT ptMonitor);
+	BOOL					HandleMouseMove(POINT ptMonitor);
+	BOOL					HandleMouseWheel(POINT ptMonitor, int16_t s16Delta);
+	BOOL					HandleKeyDown(KeyTranslation_t tsKey);
+
+	BOOL					OnMouseLeave(void);
+			
 	BOOL					Render(CSurface* pDS);
 
-public:		// Public Variables
+public:		// Public Members
 
-	static CPanelView*		pInstance;
-
-	COLORREF				cHint;
 };
-// class CPanelView
+
+#endif // PANELVIEW_H__INCLUDED_
 
 // PanelView.hpp

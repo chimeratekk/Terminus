@@ -36,7 +36,9 @@ extern "C" {
 #include "Ctrl.hpp"
 #include "Panel.hpp"
 #include "Dialog.hpp"
-#include "PanelView.hpp"
+#include "PanelCanvas.hpp"
+#include "DialogConnections.hpp"
+#include "Connection.hpp"
 #include "Session.hpp"
 #include "CtrlEdit.hpp"
 #include "CtrlSpinner.hpp"
@@ -53,6 +55,12 @@ extern "C" {
 // *** L I B R A R I E S **************************************************************************
 
 #pragma comment(lib, "Winmm.lib")
+
+
+// *** D E F I N E S ******************************************************************************
+
+#define EDIT_MENU_BROWSE					2				// u32EditMenuEvent code: File Browse, not the Menu
+#define EDIT_MENU_BROWSE_FOLDER				3				// u32EditMenuEvent code: Folder Browse
 
 
 // *** G L O B A L S ******************************************************************************
@@ -74,7 +82,8 @@ POINT								g_ptMouseDown = { -1, -1 };
 BOOL								g_bLMouseDown = FALSE;
 BOOL								g_bRMouseDown = FALSE;
 
-CPanelView*							g_pPanelView = NULL;
+CPanelCanvas*						g_pPanelCanvas = NULL;
+CDialogConnections*					g_pDialogConnections = NULL;
 CSession*							g_pSession = NULL;
 
 RecentFile_t						g_tsRecentFiles[MAX_RECENT] = { 0 };
@@ -87,9 +96,13 @@ IResource_t							g_IResources[RES_COUNT] = {
 	{ RES_TOOLS,			"",		IDB_PNG_TOOLS,				4,	20,		RES_FLAG_NONE },		// 1
 	{ RES_SPINNER_01,		"",		IDB_PNG_SPINNER_01,			4,	4,		RES_FLAG_NONE },		// 2
 	{ RES_CHECK_01,			"",		IDB_PNG_CHECK_01,			1,	2,		RES_FLAG_NONE },		// 3
-	{ RES_DIALOG_PROP,		"",		IDB_PNG_DIALOG_PROP,		1,	1,		RES_FLAG_NONE },		// 4
-	{ RES_IMAGE_BUTTON_04,	"",		IDB_PNG_IMAGE_BUTTON_04,	1,	3,		RES_FLAG_NONE },		// 5
+	{ RES_IMAGE_BUTTON_04,	"",		IDB_PNG_IMAGE_BUTTON_04,	1,	3,		RES_FLAG_NONE },		// 4
+	{ RES_DIALOG_PROP,		"",		IDB_PNG_DIALOG_PROP,		1,	1,		RES_FLAG_NONE },		// 5	
 	{ RES_DIALOG_PROP_WIDE,	"",		IDB_PNG_DIALOG_PROP_WIDE,	1,	1,		RES_FLAG_NONE },		// 6
+	{ RES_DIALOG_SERIAL,	"",		IDB_PNG_DIALOG_SERIAL,		1,	1,		RES_FLAG_NONE },		// 7
+	{ RES_DIALOG_ETHERNET,	"",		IDB_PNG_DIALOG_ETHERNET,	1,	1,		RES_FLAG_NONE },		// 8
+	{ RES_DIALOG_BLUETOOTH,	"",		IDB_PNG_DIALOG_BLUETOOTH,	1,	1,		RES_FLAG_NONE },		// 9
+	{ RES_TITLEBAR,			"",		IDB_PNG_TITLEBAR,			1,	1,		RES_FLAG_NONE },		// 10	
 };
 
 
@@ -104,14 +117,15 @@ static Gdiplus::Status				gdiStatus;
 
 static CUI*							pUI = NULL;
 
-#define EDIT_MENU_BROWSE					2				// u32EditMenuEvent code: File Browse, not the Menu
-#define EDIT_MENU_BROWSE_FOLDER				3				// u32EditMenuEvent code: Folder Browse
+static Uint32						u32MenuEvent = 0;						// SDL user event: a menu command (user.code = IDM_xxx)
+static Uint32						u32CharEvent = 0;						// SDL user event: a typed character (user.code = character)
+static Uint32						u32EditMenuEvent = 0;					// SDL user event: show an Edit's right click Menu (Main Thread, data1 = the Ctrl)
+static Uint32						u32EditCmdEvent = 0;					// SDL user event: an Edit Menu command (user.code = EDIT_CMD_xxx, data1 = the Ctrl, process Thread)
+static Uint32						u32PanelCmdEvent = 0;					// SDL user event: a menu command for the Panels (user.code = IDM_xxx, process Thread)
+static Uint32						u32CanvasMenuEvent = 0;					// SDL user event: show the Canvas's right-click menu (Main Thread, CPanelCanvas::tsCtx)
+static BOOL							bQuit = FALSE;							// Ends the main event loop
 
-static Uint32						u32MenuEvent = 0;				// SDL user event: a menu command (user.code = IDM_xxx)
-static Uint32						u32CharEvent = 0;				// SDL user event: a typed character (user.code = character)
-static Uint32						u32EditMenuEvent = 0;			// SDL user event: show an Edit's right click Menu (Main Thread, data1 = the Ctrl)
-static Uint32						u32EditCmdEvent = 0;			// SDL user event: an Edit Menu command (user.code = EDIT_CMD_xxx, data1 = the Ctrl, process Thread)
-static BOOL							bQuit = FALSE;					// Ends the main event loop
+static char							szCOMPorts[20][MAX_NAME] = { 0 };		// COM ports Windows knows about
 
 
 // *** S T A T I C - F U N C T I O N S ************************************************************
@@ -194,6 +208,8 @@ int APIENTRY _tWinMain(_In_ HINSTANCE hInstance, _In_opt_ HINSTANCE hPrevInstanc
 	u32CharEvent = u32MenuEvent + 1;
 	u32EditMenuEvent = u32MenuEvent + 2;
 	u32EditCmdEvent = u32MenuEvent + 3;
+	u32PanelCmdEvent = SDL_RegisterEvents(1);
+	u32CanvasMenuEvent = SDL_RegisterEvents(1);
 	SDL_SetWindowsMessageHook(Project_WindowsMessageHook, NULL);
 
 	// Perform Application Initialization (creates the SDL window in CMonitor)
@@ -500,13 +516,14 @@ BOOL InitInstance(HINSTANCE hInstance, TCHAR* szExeW, TCHAR* szCmdLineW, int nCm
 	CMonitor*		pMonitor;
 	Port_t*			pPort;
 //	RecentFile_t*	pRecent;
+	uint8_t			u8Ports = 0;
 		
 	g_hInst = hInstance;
 
 	// Icons
 	//
-	g_hIcon = LoadIcon(g_hInst, MAKEINTRESOURCE(IDI_32X32));
-	g_hIconSmall = LoadIcon(g_hInst, MAKEINTRESOURCE(IDI_16X16));
+	g_hIcon = LoadIcon(g_hInst, MAKEINTRESOURCE(IDI_ICON_64));
+	g_hIconSmall = LoadIcon(g_hInst, MAKEINTRESOURCE(IDI_ICON_16));
 
 	srand((unsigned int)time(NULL));
 
@@ -635,20 +652,16 @@ BOOL InitInstance(HINSTANCE hInstance, TCHAR* szExeW, TCHAR* szCmdLineW, int nCm
 	else
 		LogPrintf(LOG_WARN, "Failed to Create Shell Port (SOK1:)");
 
-	// Create a SOK Port (SOK[1])
+	// Create a SOK Port SOK[1]
 	//
-	StringCopy(szLogicalName, "SOK2:");
-	pPort = PORT_CreateSOK(szLogicalName, SOK_CreateSOK());					// Create SOK on Demand
+//	StringCopy(szLogicalName, "SOK2:");
+//	pPort = PORT_CreateSOK(szLogicalName, SOK_CreateSOK());					// Create SOK on Demand
 
 	// Create a COM Port using first Available Port
 	//
-	StringCopy(szLogicalName, "COM1:");
+//	StringCopy(szLogicalName, "COM1:");
 //	if (UART_GetAvailablePort(szPhysicalName, 0))							// Find an unused Port FIXME
 //		pPort = PORT_CreateCOM(szLogicalName, szPhysicalName, UART_Create());
-
-	// Create Session
-	//
-	g_pSession = new CSession();
 
 	// Instance Modules
 	//
@@ -682,7 +695,13 @@ BOOL InitInstance(HINSTANCE hInstance, TCHAR* szExeW, TCHAR* szCmdLineW, int nCm
 
 	// The main area (OnSizeChanged)
 	//
-	g_pPanelView = (CPanelView*)pMonitor->AddPanel(new CPanelView(NULL));
+	g_pPanelCanvas = (CPanelCanvas*)pMonitor->AddPanel(new CPanelCanvas(NULL));
+
+	// Connections (and their dialog, hidden until Connections... is picked)
+	//
+	CConnection::Load(CConnection::DefaultSpec());
+	g_pDialogConnections = (CDialogConnections*)pMonitor->AddPanel(new CDialogConnections(NULL));
+	g_pDialogConnections->SetVisible(FALSE);
 
 	OnSizeChanged(CMonitor::pPrimary);
 
@@ -694,10 +713,6 @@ BOOL InitInstance(HINSTANCE hInstance, TCHAR* szExeW, TCHAR* szCmdLineW, int nCm
 	//
 	App_Startup();
 
-	// Open Session
-	//
-	g_pSession->Open();
-
 	// App is Up and Running
 	//
 	LogPrintf(LOG_INFO, "--- App Startup Complete ---");
@@ -705,6 +720,19 @@ BOOL InitInstance(HINSTANCE hInstance, TCHAR* szExeW, TCHAR* szCmdLineW, int nCm
 	// Start Rendering
 	//
 	u64Render_us = Now_us() + 1;
+
+	// Serial Ports
+	//
+	u8Ports = CSerial::Enumerate(szCOMPorts, 20);
+
+	// Default Session
+	//
+	if ((g_pPanelCanvas == NULL) || (g_pPanelCanvas->RestoreSessions() == 0))		// The Sessions open at the last quit, or this one
+	{
+		CSession* pSession = new CSession();
+		pSession->pPort = CPort::CreateSerialPort(szCOMPorts[0], 115200, 'N', 8, 1);
+		pSession->Open();
+	}
 
 	ShowWindow(g_hWnd, nCmdShow);
 	UpdateWindow(g_hWnd);
@@ -916,6 +944,11 @@ BOOL Project_SignalShutdown(void)
 
 	if (g_pSession)
 		g_pSession->Close();
+
+	if (g_pDialogConnections && g_pDialogConnections->IsVisible())		// Closing with Connections open - keep its changes
+		g_pDialogConnections->Close();
+
+	CConnection::Save(CConnection::DefaultSpec());						// The Connections, and the Sessions open now (reopened next time)
 
 	App_SignalShutdown();
 
@@ -1641,8 +1674,8 @@ BOOL OnSizeChanged(CMonitor* pMonitor)
 	rect.top = 0;
 	rect.right = w;
 	rect.bottom = h;
-	if (g_pPanelView)
-		g_pPanelView->SetBounds(&rect);
+	if (g_pPanelCanvas)
+		g_pPanelCanvas->SetBounds(&rect);
 
 	return TRUE;
 }
@@ -1800,6 +1833,25 @@ void Project_HandleEvent(SDL_Event* pEv)
 		return;
 	}
 
+	if (pEv->type == u32CanvasMenuEvent)											// The Canvas's right-click menu - the pick goes back to the process Thread
+	{
+		char*	pszPath = NULL;
+		UINT	u32Cmd = CPanelCanvas::pInstance ? CPanelCanvas::pInstance->ShowContextMenu(g_hWnd, &pszPath) : 0;
+
+		if (u32Cmd && CMonitor::pPrimary)
+		{
+			SDL_Event ev;
+			SDL_zero(ev);
+			ev.type = u32PanelCmdEvent;
+			ev.user.code = (Sint32)u32Cmd;
+			ev.user.data2 = pszPath;
+			CMonitor::pPrimary->PushThreadMessage(&ev);
+		}
+		else
+			StringFree(pszPath);
+		return;
+	}
+
 	if (pEv->type == u32EditMenuEvent)
 	{
 		HMENU	hMenu = CreatePopupMenu();
@@ -1915,6 +1967,52 @@ void Project_OnMenuCommand(int wmId)
 		case IDM_EXIT:
 		case IDM_FILE_EXIT:
 			SendMessage(g_hWnd, WM_CLOSE, 0, 0);	// SDL turns WM_CLOSE into SDL_EVENT_WINDOW_CLOSE_REQUESTED
+			break;
+
+		// -- File: Open Data File / Save Capture / Save Selection - the dialog here, the work on the process Thread (front window)
+		//
+		case IDM_FILE_OPEN_DATA:
+		case IDM_FILE_SAVE_CAPTURE:
+		case IDM_FILE_SAVE_SELECTION:
+			if (CPanelCanvas::pInstance && CMonitor::pPrimary)
+			{
+				char*	pszPath = NULL;
+				UINT	u32Cmd = CPanelCanvas::pInstance->FileMenu(g_hWnd, (wmId == IDM_FILE_OPEN_DATA) ? IDM_CTX_OPEN_DATA : ((wmId == IDM_FILE_SAVE_CAPTURE) ? IDM_CTX_SAVE_CAPTURE : IDM_CTX_SAVE_SEL), &pszPath);
+
+				if (u32Cmd)
+				{
+					SDL_Event ev;
+					SDL_zero(ev);
+					ev.type = u32PanelCmdEvent;
+					ev.user.code = (Sint32)u32Cmd;
+					ev.user.data1 = (void*)1;													// The front window, not a right-click's
+					ev.user.data2 = pszPath;
+					CMonitor::pPrimary->PushThreadMessage(&ev);
+				}
+				else
+					StringFree(pszPath);
+			}
+			break;
+		// -- Connections / Window - the Panels live on the process Thread ----
+		//
+		case IDM_CONNECTIONS:
+		case IDM_WINDOW_CASCADE:
+		case IDM_WINDOW_TILE:
+		case IDM_WINDOW_NEXT:
+		case IDM_WINDOW_VIEW:
+		case IDM_WINDOW_SKIN:
+		case IDM_SKIN_TEAL:
+		case IDM_SKIN_BLUE:
+		case IDM_SKIN_ICE:
+		case IDM_SKIN_MINT:
+			if (CMonitor::pPrimary)
+			{
+				SDL_Event ev;
+				SDL_zero(ev);
+				ev.type = u32PanelCmdEvent;
+				ev.user.code = wmId;
+				CMonitor::pPrimary->PushThreadMessage(&ev);
+			}
 			break;
 
 		// Recent Files changed - rebuild the menu
@@ -2195,6 +2293,40 @@ BOOL Project_ProcessFrame(CMonitor* pMonitor)
 	{
 		pEv = &msg.ev;
 
+		// Connections / Window menu commands (from the Main Thread)
+		//
+		if (pEv->type == u32PanelCmdEvent)
+		{
+			switch (pEv->user.code)
+			{
+				case IDM_CONNECTIONS:
+					if (g_pDialogConnections && !g_pDialogConnections->IsVisible())
+						g_pDialogConnections->Open();
+					break;
+				case IDM_WINDOW_CASCADE:	if (g_pPanelCanvas) g_pPanelCanvas->Cascade();		break;
+				case IDM_WINDOW_TILE:		if (g_pPanelCanvas) g_pPanelCanvas->Tile();			break;
+				case IDM_WINDOW_NEXT:		if (g_pPanelCanvas) g_pPanelCanvas->NextWindow();	break;
+				case IDM_WINDOW_VIEW:		if (g_pPanelCanvas) g_pPanelCanvas->ToggleView();	break;
+				case IDM_WINDOW_SKIN:		if (g_pPanelCanvas) g_pPanelCanvas->SetSkin((g_pPanelCanvas->s32Skin + 1) % (int32_t)CANVAS_SKINS);	break;
+				case IDM_SKIN_TEAL:
+				case IDM_SKIN_BLUE:
+				case IDM_SKIN_ICE:
+				case IDM_SKIN_MINT:			if (g_pPanelCanvas) g_pPanelCanvas->SetSkin(pEv->user.code - IDM_SKIN_TEAL);	break;
+
+				default:																// The Canvas's right-click menu (data2 = a file, or NULL)
+					if ((pEv->user.code >= IDM_CTX_FIRST) && (pEv->user.code <= IDM_CTX_LAST))
+					{
+						if (g_pPanelCanvas && pEv->user.data1)											// The File menu - the front window
+							g_pPanelCanvas->FrontCommand((uint32_t)pEv->user.code, (const char*)pEv->user.data2);
+						else if (g_pPanelCanvas)
+							g_pPanelCanvas->ContextCommand((uint32_t)pEv->user.code, (const char*)pEv->user.data2);
+						pEv->user.data2 = StringFree((char*)pEv->user.data2);
+					}
+					break;
+			}
+			continue;
+		}
+
 		// Edit / Spinner Menu command (from the Main Thread)
 		//
 		if (pEv->type == u32EditCmdEvent)
@@ -2445,10 +2577,14 @@ BOOL TM_UpdateRecentFilesMenu(void)
 
 	hMenu = GetMenu(g_hWnd);
 	hMenuFile = GetSubMenu(hMenu, 0);
-	hMenuRecents = GetSubMenu(hMenuFile, 0);
+	hMenuRecents = NULL;
+	for (n = 0; hMenuFile && (n < GetMenuItemCount(hMenuFile)) && (hMenuRecents == NULL); ++n)	// The File menu's sub menu (Recent Files), wherever it sits
+		hMenuRecents = GetSubMenu(hMenuFile, n);
+	if (hMenuRecents == NULL)
+		return FALSE;
 
 	n = GetMenuItemCount(hMenuRecents);
-	while (n)
+	while (n > 0)
 	{
 		DeleteMenu(hMenuRecents, 0, MF_BYPOSITION);
 		n = GetMenuItemCount(hMenuRecents);
@@ -2649,6 +2785,16 @@ BOOL TM_FindMyResource(char* szDest, char* szResource)
 //
 // ************************************************************************************************
 //
+BOOL Project_CanvasContextMenu(void)
+{
+	SDL_Event	ev;
+
+	SDL_zero(ev);
+	ev.type = u32CanvasMenuEvent;
+	return SDL_PushEvent(&ev) ? TRUE : FALSE;
+}
+
+
 BOOL Project_EditContextMenu(CCtrl* pCtrl, POINT ptMonitor, BOOL bSelection)
 {
 	SDL_Event	ev;

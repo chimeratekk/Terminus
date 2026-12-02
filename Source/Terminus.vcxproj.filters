@@ -4,9 +4,6 @@
     <Filter Include="Autogen">
       <UniqueIdentifier>{EAF044AB-3AFD-56B1-9A25-FCE6002FD3C1}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Header Files">
-      <UniqueIdentifier>{32CDE95F-E686-5596-8F96-64D62BD18751}</UniqueIdentifier>
-    </Filter>
     <Filter Include="Resource Files">
       <UniqueIdentifier>{BBB69DD8-A718-5051-B8EF-347A7167F2DB}</UniqueIdentifier>
     </Filter>
@@ -75,7 +72,7 @@
     <ClCompile Include="..\..\Rival\_Kernel\Owner.c">
       <Filter>Rival\_Kernel</Filter>
     </ClCompile>
-    <ClCompile Include="..\..\Rival\_Kernel\Port.c">
+    <ClCompile Include="..\..\Rival\_Kernel\Port_c.c">
       <Filter>Rival\_Kernel</Filter>
     </ClCompile>
     <ClCompile Include="..\..\Rival\_Kernel\Resolutions.c">
@@ -285,7 +282,16 @@
     <ClCompile Include="Session.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="PanelView.cpp">
+    <ClCompile Include="PanelCanvas.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="PanelCanvasMenu.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Import.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Checksum.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="Project.cpp">
@@ -351,7 +357,7 @@
     <ClInclude Include="..\..\Rival\_Kernel\Owner.h">
       <Filter>Rival\_Kernel</Filter>
     </ClInclude>
-    <ClInclude Include="..\..\Rival\_Kernel\Port.h">
+    <ClInclude Include="..\..\Rival\_Kernel\Port_c.h">
       <Filter>Rival\_Kernel</Filter>
     </ClInclude>
     <ClInclude Include="..\..\Rival\_Kernel\Resolutions.h">
@@ -522,9 +528,6 @@
     <ClInclude Include="Autogen\Version.h">
       <Filter>Autogen</Filter>
     </ClInclude>
-    <ClInclude Include="Board.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
     <ClInclude Include="..\..\Rival\_Ctrls\Ctrl.hpp">
       <Filter>Rival\_Ctrls</Filter>
     </ClInclude>
@@ -546,38 +549,14 @@
     <ClInclude Include="..\..\Rival\_Ctrls\CtrlSpinner.hpp">
       <Filter>Rival\_Ctrls</Filter>
     </ClInclude>
-    <ClInclude Include="Device.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
     <ClInclude Include="..\..\Rival\_Ctrls\Dialog.hpp">
       <Filter>Rival\_Ctrls</Filter>
-    </ClInclude>
-    <ClInclude Include="GE.hpp">
-      <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="..\..\Rival\_Ctrls\Monitor.hpp">
       <Filter>Rival\_Ctrls</Filter>
     </ClInclude>
     <ClInclude Include="..\..\Rival\_Ctrls\Panel.hpp">
       <Filter>Rival\_Ctrls</Filter>
-    </ClInclude>
-    <ClInclude Include="Session.hpp">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="PanelView.hpp">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="Project.hpp">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="resource.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="stdafx.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="targetver.h">
-      <Filter>Header Files</Filter>
     </ClInclude>
     <None Include="Autogen\.tokenize">
       <Filter>Autogen</Filter>
@@ -606,12 +585,6 @@
     <Image Include="..\_Resources\DialogProp-1x1-02.png">
       <Filter>Resource Files</Filter>
     </Image>
-    <Image Include="..\_Resources\DataChips-2x10-01.png">
-      <Filter>Resource Files</Filter>
-    </Image>
-    <Image Include="..\_Resources\idea_blue-1x1-01.png">
-      <Filter>Resource Files</Filter>
-    </Image>
     <Image Include="..\_Resources\ImageButton-1x3-04.png">
       <Filter>Resource Files</Filter>
     </Image>
@@ -630,5 +603,108 @@
     <ResourceCompile Include="Terminus.rc">
       <Filter>Resource Files</Filter>
     </ResourceCompile>
+    <ClCompile Include="PanelView.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Serial.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Socket.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Connection.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="DialogConnections.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Buffer.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Port.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Telnet.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="VT100.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="Board.h">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="Device.h">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="GE.hpp">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="PanelCanvas.hpp">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="Project.hpp">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="resource.h">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="Session.hpp">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="stdafx.h">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="targetver.h">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="PanelView.hpp">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="Serial.hpp">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="Socket.hpp">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="Connection.hpp">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="DialogConnections.hpp">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="Buffer.hpp">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="Port.hpp">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="Telnet.hpp">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="VT100.hpp">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <Image Include="..\_Resources\TitleBar-1x1-01.png">
+      <Filter>Source Files</Filter>
+    </Image>
+    <Image Include="..\_Resources\DlgBluetooth-01.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="..\_Resources\DlgEthernet-01.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="..\_Resources\DlgSerial-01.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="icon1.ico" />
+    <Image Include="..\#Resources\Icons\Terminus-256.png" />
+    <Image Include="..\#Resources\Icons\Terminus.ico" />
+    <Image Include="..\#Resources\Icons\Terminus-64.ico" />
+    <Image Include="..\#Resources\Icons\Terminus-32.ico" />
+    <Image Include="..\#Resources\Icons\Terminus-16.ico" />
   </ItemGroup>
 </Project>

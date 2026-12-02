@@ -630,6 +630,9 @@
     <ClCompile Include="VT100.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="LogEntry.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Board.h">
@@ -684,6 +687,11 @@
       <Filter>Source Files</Filter>
     </ClInclude>
     <ClInclude Include="VT100.hpp">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="Import.hpp" />
+    <ClInclude Include="Checksum.hpp" />
+    <ClInclude Include="LogEntry.hpp">
       <Filter>Source Files</Filter>
     </ClInclude>
   </ItemGroup>

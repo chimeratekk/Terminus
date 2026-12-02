@@ -37,6 +37,7 @@ extern "C" {
 #include "Panel.hpp"
 #include "Dialog.hpp"
 #include "PanelCanvas.hpp"
+#include "LogEntry.hpp"
 #include "DialogConnections.hpp"
 #include "Connection.hpp"
 #include "Session.hpp"
@@ -489,6 +490,27 @@ BOOL Reg_Save(CMonitor* pMonitor)
 
 // ************************************************************************************************
 //
+//	Function:	Terminus_LogCB
+//
+//	Usage:		
+//
+//	Params:		
+//
+//	Returns:	
+//
+//	Notes:
+//
+// ************************************************************************************************
+//
+void Terminus_LogCB(uint64_t u64Timestamp_us, uint8_t u8Flags, const char* szMsg)
+{
+	new CLogEntry(u64Timestamp_us, u8Flags, (char*)szMsg);
+}
+// Terminus_LogCB()
+
+
+// ************************************************************************************************
+//
 //	Function:	InitInstance
 //
 //	Usage:		
@@ -553,6 +575,7 @@ BOOL InitInstance(HINSTANCE hInstance, TCHAR* szExeW, TCHAR* szCmdLineW, int nCm
 	// Install LOG (benign)
 	//
 	LogInstall();
+	LogInstalllCB(&Terminus_LogCB);
 
 	// Copyright
 	//

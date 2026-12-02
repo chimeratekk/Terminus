@@ -103,6 +103,7 @@
     <ClCompile Include="GE.cpp" />
     <ClCompile Include="..\..\Rival\_Ctrls\Monitor.cpp" />
     <ClCompile Include="..\..\Rival\_Ctrls\Panel.cpp" />
+    <ClCompile Include="LogEntry.cpp" />
     <ClCompile Include="PanelView.cpp" />
     <ClCompile Include="Port.cpp" />
     <ClCompile Include="Telnet.cpp" />
@@ -210,6 +211,7 @@
     <ClInclude Include="GE.hpp" />
     <ClInclude Include="..\..\Rival\_Ctrls\Monitor.hpp" />
     <ClInclude Include="..\..\Rival\_Ctrls\Panel.hpp" />
+    <ClInclude Include="LogEntry.hpp" />
     <ClInclude Include="PanelView.hpp" />
     <ClInclude Include="Port.hpp" />
     <ClInclude Include="Telnet.hpp" />
